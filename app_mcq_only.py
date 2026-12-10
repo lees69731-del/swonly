@@ -1922,13 +1922,15 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
     return "<style id='mcq-panel-fill-style'>\n" + css_text + "\n</style>"
 
 
-def get_option_detail_text(q: dict, opt_txt: str) -> str:
+def get_option_with_summary(q: dict, opt_txt: str) -> str:
     opt_exps = q.get("option_explanations", {})
     if opt_txt in opt_exps and str(opt_exps[opt_txt]).strip():
-        return str(opt_exps[opt_txt]).strip()
-    if opt_txt == q["answer"]:
-        return f"정답 보기입니다. {q['explanation']}"
-    return f"이 보기가 아닌 이유: {q['explanation']}"
+        base_exp = str(opt_exps[opt_txt]).strip()
+    elif opt_txt == q["answer"]:
+        base_exp = "정답 보기입니다."
+    else:
+        base_exp = "오답 보기입니다."
+    return f"{base_exp} | **핵심 요약:** {q['explanation']}"
 
 
 chapters = ["전체"] + sorted({x["chapter"] for x in MCQ_BANK})
@@ -2102,7 +2104,7 @@ with main_col:
                 else:
                     st.error(f"오답입니다. 정답은 **{ans_symbol} {q['answer']}** 입니다.")
 
-                st.markdown("**📖 전체 선택지 해설 (선택한 보기 + 선택하지 않은 보기)**")
+                st.markdown("**📖 전체 선택지 해설 및 핵심 요약 (선택한 보기 + 선택하지 않은 보기)**")
                 for idx_o, opt_txt in enumerate(q["options"]):
                     sym = circle_nums[idx_o]
                     is_ans_opt = opt_txt == q["answer"]
@@ -2115,8 +2117,7 @@ with main_col:
                     else:
                         badges.append("선택 안 함")
                     badge_str = f" `{' · '.join(badges)}`"
-                    detail_exp = get_option_detail_text(q, opt_txt)
-                    st.markdown(f"- **{sym} {opt_txt}**{badge_str}: {detail_exp}")
+                    st.markdown(f"- **{sym} {opt_txt}**{badge_str}: {get_option_with_summary(q, opt_txt)}")
 
                 unselected_opts = [
                     (circle_nums[idx_o], opt_txt)
@@ -2124,12 +2125,12 @@ with main_col:
                     if opt_txt != chosen
                 ]
                 if unselected_opts:
-                    with st.expander("🔍 선택하지 않은 선택지 해설만 모아보기", expanded=False):
-                        for sym, opt_txt in unselected_opts:
-                            ans_tag = " `정답`" if opt_txt == q["answer"] else ""
-                            st.markdown(f"- **{sym} {opt_txt}**{ans_tag}: {get_option_detail_text(q, opt_txt)}")
+                    st.markdown("**🔍 선택하지 않은 선택지 핵심 요약**")
+                    for sym, opt_txt in unselected_opts:
+                        ans_tag = " `정답`" if opt_txt == q["answer"] else " `선택 안 함`"
+                        st.markdown(f"- **{sym} {opt_txt}**{ans_tag}: {get_option_with_summary(q, opt_txt)}")
 
-                st.info(f"**핵심 요약:** {q['explanation']}")
+                st.info(f"**문항 핵심 요약:** {q['explanation']}")
 
     st.divider()
     c1, c2, c3 = st.columns([1.2, 1.4, 1.4])
