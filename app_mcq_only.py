@@ -792,7 +792,7 @@ MCQ_BANK = [
         "option_explanations": {
             "'인증' 유스케이스는 '계좌조회'와 '계좌이체' 유스케이스에 반드시 포함되어 수행된다.": "정답입니다.",
             "'계좌이체'는 '해외이체'보다 일반화된 유스케이스에 해당한다.": "오답입니다.",
-            "'계좌이체' 유스케이스 수행 시 조건에 따라 '추가이체' 유스케이스가 확장 수행될 수 있다.": "오답입니다.",
+            "'계좌이체' 유스케이스 수행 시 조건에 따라 '추가이체' 유스케이스가 확장 수행될 수 있다.", "오답입니다.",
             "'계좌조회', '계좌이체', '해외이체' 유스케이스는 '사용자' 액터와 연관된다.": "오답입니다.",
         },
     },
@@ -1977,6 +1977,21 @@ if total_session_q > 0 and (cur_q_num < 1 or cur_q_num > total_session_q):
 
 st.markdown("""
 <style>
+.mcq-question-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.55;
+    margin: 0.15rem 0 0.45rem 0;
+    word-break: keep-all;
+}
+.mcq-question-num {
+    font-weight: 700;
+    margin-right: 0.25rem;
+}
+[data-testid="stRadio"] label p {
+    font-size: 0.96rem !important;
+    line-height: 1.45 !important;
+}
 [class$="st-key-side_jump_"] button,
 [class*="st-key-side_jump_"] button,
 button[id*="side_jump_"] {
@@ -2002,7 +2017,7 @@ button[id*="side_jump_"] p {
 st.markdown(build_panel_fill_css(st.session_state.mcq_items, st.session_state.mcq_seed, cur_q_num), unsafe_allow_html=True)
 
 if st.session_state.mcq_nav_open:
-    main_col, side_nav_col = st.columns([3.0, 1.8], gap="medium")
+    main_col, side_nav_col = st.columns([3.6, 1.5], gap="medium")
 else:
     main_col, side_nav_col = st.columns([5.6, 0.55], gap="small")
 
@@ -2043,14 +2058,17 @@ with main_col:
         correct = chosen == q["answer"]
 
         with st.container(border=True):
-            top_l, top_r = st.columns([4.2, 1.5])
+            top_l, top_r = st.columns([4.5, 1.2])
             with top_l:
                 status_tag = (
                     "🟩 채점완료·정답" if (graded_now and correct)
                     else ("🟥 채점완료·오답" if graded_now
                     else ("🟦 답변 입력됨" if qn in st.session_state.mcq_user else "⬜ 미응답"))
                 )
-                st.markdown(f"### {qn:03d}. {q['question']}")
+                st.markdown(
+                    f'<p class="mcq-question-text"><span class="mcq-question-num">{qn:03d}.</span> {q["question"]}</p>',
+                    unsafe_allow_html=True,
+                )
                 st.caption(f"상태: `{status_tag}`")
             with top_r:
                 st.caption(f"{q['chapter']}")
