@@ -201,14 +201,14 @@ MCQ_BANK = [
             "위험 식별 → 위험 분석 및 평가 → 위험 관리 계획 → 위험 감시 및 조치",
             "위험 분석 및 평가 → 위험 식별 → 위험 감시 및 조치 → 위험 관리 계획",
             "위험 관리 계획 → 위험 감시 및 조치 → 위험 식별 → 위험 분석 및 평가",
-            "위험 감시 및 조치 → 위험 식별 → 위험 관리 계획 → 위험 분석 및 평가",
+            "위험 감시 및 조치 → 위험 식별 → 위험 분석 및 평가 → 위험 관리 계획",
         ],
         "explanation": "위험 관리는 식별 → 분석 및 평가 → 관리 계획 → 감시 및 조치 순서로 진행됩니다.",
         "option_explanations": {
             "위험 식별 → 위험 분석 및 평가 → 위험 관리 계획 → 위험 감시 및 조치": "정답입니다.",
             "위험 분석 및 평가 → 위험 식별 → 위험 감시 및 조치 → 위험 관리 계획": "오답입니다.",
             "위험 관리 계획 → 위험 감시 및 조치 → 위험 식별 → 위험 분석 및 평가": "오답입니다.",
-            "위험 감시 및 조치 → 위험 식별 → 위험 관리 계획 → 위험 분석 및 평가": "오답입니다.",
+            "위험 감시 및 조치 → 위험 식별 → 위험 분석 및 평가 → 위험 관리 계획": "오답입니다.",
         },
     },
     {
@@ -1931,6 +1931,14 @@ def build_mcq_session(chapter="전체", count=None):
     st.session_state.mcq_seed = random.randint(10000, 99999)
 
 
+def reset_mcq_all(chapter="전체", count=None):
+    for key in list(st.session_state.keys()):
+        if key.startswith("mcq_") or key == "side_q_select":
+            del st.session_state[key]
+    build_mcq_session(chapter, count)
+    st.session_state.mcq_single_mode = True
+
+
 if "mcq_items" not in st.session_state:
     build_mcq_session("전체")
 if "mcq_nav_open" not in st.session_state:
@@ -1987,7 +1995,6 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
         sel_bases = [
             f'[class*="st-key-{k}"] button',
             f'[class*="st-key-{k}"] [data-testid^="stBaseButton"]',
-            f'button[id*="{k}"]',
         ]
         joined = ",\n".join(sel_bases)
         joined_hover = ",\n".join(f"{s}:hover" for s in sel_bases)
@@ -1995,6 +2002,7 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
         if state in color_styles:
             bg, hover_bg, fg = color_styles[state]
             border_val = "2.5px solid #facc15" if is_cur else f"1.5px solid {hover_bg}"
+            shadow_val = "0 0 0 1px rgba(250, 204, 21, 0.55)" if is_cur else "none"
             rules.append(
                 f"""
                 {joined} {{
@@ -2002,6 +2010,7 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
                     background: {bg} !important;
                     color: {fg} !important;
                     border: {border_val} !important;
+                    box-shadow: {shadow_val} !important;
                 }}
                 {joined} *,
                 {joined} p,
@@ -2024,7 +2033,36 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
                 }}
                 """
             )
-    return "<style>" + "\n".join(rules) + "</style>"
+        else:
+            rules.append(
+                f"""
+                {joined} {{
+                    border: 1px solid rgba(49, 51, 63, 0.2) !important;
+                    box-shadow: none !important;
+                }}
+                """
+            )
+
+    css_text = "\n".join(rules).replace("</style>", "<\\/style>")
+    return (
+        "<style id='mcq-panel-fill-style'>\n"
+        + css_text
+        + "\n</style>"
+        + f"""
+        <script>
+        (function() {{
+          const doc = window.parent.document;
+          const prev = doc.getElementById("mcq-panel-fill-style");
+          if (prev && prev.parentElement) {{
+            const allPrev = doc.querySelectorAll('[id="mcq-panel-fill-style"]');
+            allPrev.forEach((el, idx) => {{
+              if (idx < allPrev.length - 1) el.remove();
+            }});
+          }}
+        }})();
+        </script>
+        """
+    )
 
 
 chapters = ["전체"] + sorted({x["chapter"] for x in MCQ_BANK})
@@ -2038,7 +2076,7 @@ with st.sidebar:
     sel_cnt = st.slider("출제 문항 수", min_value=1, max_value=max(1, max_cnt), value=max(1, max_cnt), step=1)
 
     if st.button("🔀 새 객관식 시험지 생성", use_container_width=True, type="primary"):
-        build_mcq_session(sel_ch, sel_cnt)
+        reset_mcq_all(sel_ch, sel_cnt)
         st.rerun()
 
     st.divider()
@@ -2226,7 +2264,7 @@ with main_col:
                 go_to_q(cur_q_num + 1)
                 st.rerun()
         elif st.button("🔄 전체 다시 풀기 (재셔플)", use_container_width=True):
-            build_mcq_session(sel_ch, sel_cnt)
+            reset_mcq_all(sel_ch, sel_cnt)
             st.rerun()
 
 with side_nav_col:
@@ -2329,3 +2367,6 @@ components.html("""
 })();
 </script>
 """, height=0)
+```[cite: 7]
+
+반영 후에도 다른 번호에 노란 테두리가 남거나 초기화가 안 되면, 그때의 화면 상태나 콘솔/페이지 동작을 알려주시면 이어서 살펴보겠습니다.
