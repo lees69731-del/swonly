@@ -1866,8 +1866,10 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
         is_cur = qn == cur_q
 
         sel_bases = [
-            f'[class*="st-key-{k}"] button',
-            f'[class*="st-key-{k}"] [data-testid^="stBaseButton"]',
+            f'[class$="st-key-{k}"] button',
+            f'[class*="st-key-{k} "] button',
+            f'[class$="st-key-{k}"] [data-testid^="stBaseButton"]',
+            f'[class*="st-key-{k} "] [data-testid^="stBaseButton"]',
         ]
         joined = ",\n".join(sel_bases)
         joined_hover = ",\n".join(f"{s}:hover" for s in sel_bases)
@@ -1964,6 +1966,7 @@ if total_session_q > 0 and (cur_q_num < 1 or cur_q_num > total_session_q):
 
 st.markdown("""
 <style>
+[class$="st-key-side_jump_"] button,
 [class*="st-key-side_jump_"] button,
 button[id*="side_jump_"] {
     padding: 0.25rem 0.1rem !important;
@@ -1974,6 +1977,7 @@ button[id*="side_jump_"] {
     line-height: 1 !important;
     white-space: nowrap !important;
 }
+[class$="st-key-side_jump_"] button p,
 [class*="st-key-side_jump_"] button p,
 button[id*="side_jump_"] p {
     font-size: 0.82rem !important;
