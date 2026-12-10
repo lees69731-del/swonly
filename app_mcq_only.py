@@ -2327,12 +2327,23 @@ if "mcq_items" not in st.session_state:
     build_mcq_session("전체 (120문제)", 120)
 if "mcq_nav_open" not in st.session_state:
     st.session_state.mcq_nav_open = True
+if "mcq_single_mode" not in st.session_state:
+    st.session_state.mcq_single_mode = True
 
 circle_nums = ["①", "②", "③", "④"]
 
 
 def is_q_graded(qn: int) -> bool:
     return bool(st.session_state.mcq_all_graded or st.session_state.mcq_graded_map.get(qn, False))
+
+
+def get_q_color_state(q: dict) -> str:
+    qn = q["q_num"]
+    if is_q_graded(qn):
+        return "correct" if st.session_state.mcq_user.get(qn) == q["answer"] else "wrong"
+    if qn in st.session_state.mcq_user:
+        return "answered"
+    return "unanswered"
 
 
 def grade_single_question(qn: int):
@@ -2344,6 +2355,56 @@ def grade_all_questions():
     st.session_state.mcq_all_graded = True
     for q in st.session_state.mcq_items:
         st.session_state.mcq_graded_map[q["q_num"]] = True
+
+
+def go_to_q(target_n: int):
+    total = len(st.session_state.mcq_items)
+    if total > 0:
+        st.session_state.mcq_current_q = max(1, min(total, target_n))
+
+
+def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
+    color_styles = {
+        "correct": ("#16a34a", "#15803d", "#ffffff"),   # 초록: 채점 정답
+        "wrong": ("#dc2626", "#b91c1c", "#ffffff"),     # 빨강: 채점 오답
+        "answered": ("#2563eb", "#1d4ed8", "#ffffff"),  # 파랑: 답변 입력됨(채점 전)
+    }
+    rules = []
+    for q in items:
+        qn = q["q_num"]
+        state = get_q_color_state(q)
+        k = f"side_jump_{seed}_{qn}"
+        is_cur = (qn == cur_q)
+
+        if state in color_styles:
+            bg, hover_bg, fg = color_styles[state]
+            border_val = "2.5px solid #facc15" if is_cur else f"1px solid {hover_bg}"
+            rules.append(
+                f"""
+                [class*="st-key-{k}"] button,
+                button[id*="{k}"] {{
+                    background-color: {bg} !important;
+                    color: {fg} !important;
+                    border: {border_val} !important;
+                }}
+                [class*="st-key-{k}"] button:hover,
+                button[id*="{k}"]:hover {{
+                    background-color: {hover_bg} !important;
+                    color: {fg} !important;
+                }}
+                """
+            )
+        elif is_cur:
+            rules.append(
+                f"""
+                [class*="st-key-{k}"] button,
+                button[id*="{k}"] {{
+                    border: 2.5px solid #f59e0b !important;
+                    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+                }}
+                """
+            )
+    return "<style>" + "\n".join(rules) + "</style>"
 
 
 with st.sidebar:
@@ -2359,6 +2420,13 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
+    view_choice = st.radio(
+        "풀이 화면 모드",
+        ["한 문항씩 풀기", "전체 목록 보기"],
+        index=0 if st.session_state.mcq_single_mode else 1,
+    )
+    st.session_state.mcq_single_mode = (view_choice == "한 문항씩 풀기")
+
     done_cnt = len(st.session_state.mcq_user)
     tot_cnt = len(st.session_state.mcq_items)
     st.metric("응답 현황", f"{done_cnt} / {tot_cnt}")
@@ -2371,50 +2439,60 @@ with st.sidebar:
         st.rerun()
 
 st.title("📝 소프트웨어공학 연습문제 120제 (객관식 전용)")
-st.write("Ch03 계획(40) · Ch04 요구분석(40) · Ch05 설계(40)로 구성된 **중복 없는 객관식 120문항**입니다. 오른쪽 접이식 패널로 **문제번호 이동(푼 문제 / 안 푼 문제 구분)**과 **바로 채점**을 사용할 수 있습니다.")
+st.write("Ch03 계획(40) · Ch04 요구분석(40) · Ch05 설계(40)로 구성된 **중복 없는 객관식 120문항**입니다. **한 문항씩 집중 풀이**와 오른쪽 이동 패널의 **채점 결과 색상 채움**을 사용할 수 있습니다.")
 
-st.markdown("""
+cur_q_num = st.session_state.mcq_current_q
+total_session_q = len(st.session_state.mcq_items)
+if total_session_q > 0 and (cur_q_num < 1 or cur_q_num > total_session_q):
+    cur_q_num = 1
+    st.session_state.mcq_current_q = 1
+
+st.markdown(f"""
 <style>
-/* Pin the right-hand horizontal block (2nd column) while scrolling vertically */
+/* Pin the right-hand horizontal block while scrolling vertically */
 div[data-testid="stHorizontalBlock"]:has(button[key^="side_jump_"]),
 div[data-testid="stHorizontalBlock"]:has(button[id*="side_jump_"]),
 div[data-testid="stHorizontalBlock"]:has(button[key="collapse_nav_btn"]),
-div[data-testid="stHorizontalBlock"]:has(button[id*="collapse_nav_btn"]) {
+div[data-testid="stHorizontalBlock"]:has(button[id*="collapse_nav_btn"]) {{
     position: sticky;
     top: 2.8rem;
     align-self: flex-start;
     z-index: 50;
-}
+}}
 
 /* Keep problem-number jump buttons single-line and crisp */
 button[key^="side_jump_"],
-button[id*="side_jump_"] {
+button[id*="side_jump_"] {{
     padding: 0.2rem 0.05rem !important;
     min-height: 1.95rem !important;
-    font-size: 0.7rem !important;
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
     line-height: 1.1 !important;
     white-space: nowrap !important;
     overflow: visible !important;
     text-overflow: clip !important;
-}
+}}
 button[key^="side_jump_"] p,
-button[id*="side_jump_"] p {
-    font-size: 0.7rem !important;
+button[id*="side_jump_"] p {{
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
     line-height: 1.1 !important;
     white-space: nowrap !important;
     overflow: visible !important;
     text-overflow: clip !important;
     margin: 0 !important;
-}
+}}
 button[key^="side_jump_"] > div,
-button[id*="side_jump_"] > div {
+button[id*="side_jump_"] > div {{
     overflow: visible !important;
     text-overflow: clip !important;
     width: 100% !important;
     justify-content: center !important;
-}
+}}
 </style>
 """, unsafe_allow_html=True)
+
+st.markdown(build_panel_fill_css(st.session_state.mcq_items, st.session_state.mcq_seed, cur_q_num), unsafe_allow_html=True)
 
 if st.session_state.mcq_nav_open:
     main_col, side_nav_col = st.columns([2.95, 1.85], gap="medium")
@@ -2427,22 +2505,32 @@ with main_col:
         1 for q in st.session_state.mcq_items
         if is_q_graded(q["q_num"]) and st.session_state.mcq_user.get(q["q_num"]) == q["answer"]
     )
-    st.caption(f"채점 완료: {graded_total}문항 · 정답: {ok_total}문항 · 현재 선택: {st.session_state.mcq_current_q}번")
+    mode_label = "한 문항씩 풀기" if st.session_state.mcq_single_mode else "전체 목록 보기"
+    st.caption(f"모드: {mode_label} · 채점 완료: {graded_total}문항 · 정답: {ok_total}문항 · 현재 문항: {cur_q_num:03d}번 / {total_session_q:03d}번")
 
-    for q in st.session_state.mcq_items:
+    candidate_items = st.session_state.mcq_items
+    if wrong_only:
+        candidate_items = [
+            q for q in candidate_items
+            if not (is_q_graded(q["q_num"]) and st.session_state.mcq_user.get(q["q_num"]) == q["answer"])
+        ]
+
+    if st.session_state.mcq_single_mode and candidate_items:
+        matched = [q for q in candidate_items if q["q_num"] == cur_q_num]
+        display_items = matched if matched else [candidate_items[0]]
+    else:
+        display_items = candidate_items
+
+    if not display_items:
+        st.info("표시할 문항이 없습니다. 오답만 보기 필터를 해제하거나 다른 문항을 선택해 주세요.")
+
+    for q in display_items:
         qn = q["q_num"]
         chosen = st.session_state.mcq_user.get(qn)
         graded_now = is_q_graded(qn)
         correct = (chosen == q["answer"])
 
-        if wrong_only and graded_now and correct:
-            continue
-
-        border_highlight = (qn == st.session_state.mcq_current_q)
         with st.container(border=True):
-            if border_highlight:
-                st.caption("📍 현재 이동 선택한 문제")
-
             top_l, top_r = st.columns([4.2, 1.5])
             with top_l:
                 status_tag = (
@@ -2450,7 +2538,8 @@ with main_col:
                     else ("🟥 채점완료·오답" if graded_now
                     else ("🟦 답변 입력됨" if qn in st.session_state.mcq_user else "⬜ 미응답"))
                 )
-                st.markdown(f"**{qn:03d}. {q['question']}**  `{status_tag}`")
+                st.markdown(f"### {qn:03d}. {q['question']}")
+                st.caption(f"상태: `{status_tag}`")
             with top_r:
                 st.caption(f"{q['chapter']} | `{q['tag']}`")
 
@@ -2469,10 +2558,10 @@ with main_col:
             if picked_label is not None:
                 st.session_state.mcq_user[qn] = picked_label.split(" ", 1)[1]
 
-            act_c1, act_c2 = st.columns([1.5, 4.5])
+            act_c1, act_c2, act_c3, act_c4 = st.columns([1.6, 1.1, 1.1, 2.2])
             with act_c1:
                 if not graded_now:
-                    if st.button("⚡ 바로 채점", key=f"grade_now_{st.session_state.mcq_seed}_{qn}", use_container_width=True):
+                    if st.button("⚡ 바로 채점", key=f"grade_now_{st.session_state.mcq_seed}_{qn}", use_container_width=True, type="primary"):
                         if qn not in st.session_state.mcq_user:
                             st.warning("보기를 먼저 선택해 주세요.")
                         else:
@@ -2482,6 +2571,16 @@ with main_col:
                     if st.button("↩️ 다시 풀기", key=f"re_q_{st.session_state.mcq_seed}_{qn}", use_container_width=True):
                         st.session_state.mcq_graded_map[qn] = False
                         st.session_state.mcq_all_graded = False
+                        st.rerun()
+            with act_c2:
+                if st.session_state.mcq_single_mode:
+                    if st.button("◀ 이전", key=f"card_prev_{st.session_state.mcq_seed}_{qn}", disabled=qn <= 1, use_container_width=True):
+                        go_to_q(qn - 1)
+                        st.rerun()
+            with act_c3:
+                if st.session_state.mcq_single_mode:
+                    if st.button("다음 ▶", key=f"card_next_{st.session_state.mcq_seed}_{qn}", disabled=qn >= total_session_q, use_container_width=True):
+                        go_to_q(qn + 1)
                         st.rerun()
 
             if graded_now:
@@ -2507,13 +2606,22 @@ with main_col:
                 st.info(f"**핵심 요약:** {q['explanation']}")
 
     st.divider()
-    c1, c2 = st.columns(2)
+    c1, c2, c3 = st.columns([1.2, 1.4, 1.4])
     with c1:
+        if st.session_state.mcq_single_mode:
+            if st.button("◀ 이전 문항", key="bot_prev_q", disabled=cur_q_num <= 1, use_container_width=True):
+                go_to_q(cur_q_num - 1)
+                st.rerun()
+    with c2:
         if st.button("✅ 전체 채점하기", use_container_width=True, type="primary"):
             grade_all_questions()
             st.rerun()
-    with c2:
-        if st.button("🔄 전체 다시 풀기 (재셔플)", use_container_width=True):
+    with c3:
+        if st.session_state.mcq_single_mode and cur_q_num < total_session_q:
+            if st.button("다음 문항 ▶", key="bot_next_q", use_container_width=True):
+                go_to_q(cur_q_num + 1)
+                st.rerun()
+        elif st.button("🔄 전체 다시 풀기 (재셔플)", use_container_width=True):
             build_mcq_session(sel_ch, sel_cnt)
             st.rerun()
 
@@ -2533,7 +2641,7 @@ with side_nav_col:
                     st.session_state.mcq_nav_open = False
                     st.rerun()
 
-            st.caption("`🟦 푼 문제` · `⬜ 안 푼 문제` (채점: `🟩` / `🟥`)")
+            st.caption("채점 색상: `🟩 정답` · `🟥 오답` (미채점: `🟦 입력` / `⬜ 미응답`)")
 
             q_nums = [q["q_num"] for q in st.session_state.mcq_items]
             solved_nums = [n for n in q_nums if n in st.session_state.mcq_user]
@@ -2545,31 +2653,32 @@ with side_nav_col:
 
             prev_c, next_c = st.columns(2)
             with prev_c:
-                if st.button("◀ 이전", key="side_prev_q", use_container_width=True):
-                    st.session_state.mcq_current_q = max(1, st.session_state.mcq_current_q - 1)
+                if st.button("◀ 이전", key="side_prev_q", disabled=cur_q_num <= 1, use_container_width=True):
+                    go_to_q(cur_q_num - 1)
                     st.rerun()
             with next_c:
-                if st.button("다음 ▶", key="side_next_q", use_container_width=True):
-                    st.session_state.mcq_current_q = min(len(q_nums), st.session_state.mcq_current_q + 1)
+                if st.button("다음 ▶", key="side_next_q", disabled=cur_q_num >= len(q_nums), use_container_width=True):
+                    go_to_q(cur_q_num + 1)
                     st.rerun()
 
-            target_q = st.selectbox(
-                "번호 직접 선택",
-                options=q_nums,
-                index=max(0, min(len(q_nums) - 1, st.session_state.mcq_current_q - 1)),
-                format_func=lambda n: (
-                    f"{n:03d}번 — "
-                    + (
-                        ("🟩 정답" if st.session_state.mcq_user.get(n) == next(x["answer"] for x in st.session_state.mcq_items if x["q_num"] == n) else "🟥 오답")
-                        if is_q_graded(n)
-                        else ("🟦 푼 문제" if n in st.session_state.mcq_user else "⬜ 안 푼 문제")
-                    )
-                ),
-                key="side_q_select"
-            )
-            if st.button("📍 선택 번호로 이동", key="side_go_q", use_container_width=True):
-                st.session_state.mcq_current_q = target_q
-                st.rerun()
+            if q_nums:
+                target_q = st.selectbox(
+                    "번호 직접 선택",
+                    options=q_nums,
+                    index=max(0, min(len(q_nums) - 1, cur_q_num - 1)),
+                    format_func=lambda n: (
+                        f"{n:03d}번 — "
+                        + (
+                            ("🟩 정답" if st.session_state.mcq_user.get(n) == next(x["answer"] for x in st.session_state.mcq_items if x["q_num"] == n) else "🟥 오답")
+                            if is_q_graded(n)
+                            else ("🟦 푼 문제" if n in st.session_state.mcq_user else "⬜ 안 푼 문제")
+                        )
+                    ),
+                    key="side_q_select"
+                )
+                if st.button("📍 선택 번호로 이동", key="side_go_q", use_container_width=True):
+                    go_to_q(target_q)
+                    st.rerun()
 
             st.divider()
             chunk_size = 5
@@ -2578,16 +2687,18 @@ with side_nav_col:
                 btn_cols = st.columns(len(row_nums), gap="small")
                 for idx_b, n in enumerate(row_nums):
                     q_obj = st.session_state.mcq_items[n - 1]
-                    if is_q_graded(n):
-                        badge = "🟩" if st.session_state.mcq_user.get(n) == q_obj["answer"] else "🟥"
-                    elif n in st.session_state.mcq_user:
+                    c_state = get_q_color_state(q_obj)
+                    if c_state == "correct":
+                        badge = "🟩"
+                    elif c_state == "wrong":
+                        badge = "🟥"
+                    elif c_state == "answered":
                         badge = "🟦"
                     else:
                         badge = ""
-                    # Always render full number (e.g., 101, 🟦101) without ellipsis truncation
                     lbl = f"{badge}{n}" if badge else f"{n}"
                     if btn_cols[idx_b].button(lbl, key=f"side_jump_{st.session_state.mcq_seed}_{n}", use_container_width=True):
-                        st.session_state.mcq_current_q = n
+                        go_to_q(n)
                         st.rerun()
 
             with st.expander("📋 푼 / 안 푼 번호 목록", expanded=False):
@@ -2603,7 +2714,6 @@ components.html("""
   function applySticky() {
     const anchor = doc.getElementById("sticky-nav-anchor");
     if (!anchor) return;
-    // Walk up to the column wrapper inside stHorizontalBlock
     let col = anchor.parentElement;
     while (col && col.parentElement) {
       const parent = col.parentElement;
