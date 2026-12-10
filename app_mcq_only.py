@@ -1,6 +1,7 @@
 import json
 import random
 import streamlit as st
+import streamlit.components.v1 as components
 
 st.set_page_config(
     page_title="소프트웨어공학 연습문제 120제 (객관식 전용)",
@@ -1651,8 +1652,38 @@ with st.sidebar:
 st.title("📝 소프트웨어공학 연습문제 120제 (객관식 전용)")
 st.write("Ch03 계획(40) · Ch04 요구분석(40) · Ch05 설계(40)로 구성된 **중복 없는 객관식 120문항**입니다. 오른쪽 접이식 패널로 **문제번호 이동(푼 문제 / 안 푼 문제 구분)**과 **바로 채점**을 사용할 수 있습니다.")
 
+st.markdown("""
+<style>
+div[data-testid="stHorizontalBlock"]:has(button[key^="side_jump_"]),
+div[data-testid="stHorizontalBlock"]:has(button[id*="side_jump_"]),
+div[data-testid="stHorizontalBlock"]:has(button[key="collapse_nav_btn"]),
+div[data-testid="stHorizontalBlock"]:has(button[id*="collapse_nav_btn"]) {
+    position: sticky;
+    top: 2.8rem;
+    align-self: flex-start;
+    z-index: 50;
+}
+
+button[key^="side_jump_"],
+button[id*="side_jump_"] {
+    padding: 0.22rem 0.15rem !important;
+    min-height: 2.0rem !important;
+    font-size: 0.78rem !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+}
+button[key^="side_jump_"] p,
+button[id*="side_jump_"] p {
+    font-size: 0.78rem !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
 if st.session_state.mcq_nav_open:
-    main_col, side_nav_col = st.columns([3.3, 1.35], gap="medium")
+    main_col, side_nav_col = st.columns([3.1, 1.65], gap="medium")
 else:
     main_col, side_nav_col = st.columns([5.6, 0.55], gap="small")
 
@@ -1739,6 +1770,7 @@ with main_col:
             st.rerun()
 
 with side_nav_col:
+    st.markdown('<div id="sticky-nav-anchor"></div>', unsafe_allow_html=True)
     with st.container(border=True):
         if not st.session_state.mcq_nav_open:
             if st.button("◀", key="expand_nav_btn", help="문제번호 이동 패널 펼치기", use_container_width=True):
@@ -1795,7 +1827,7 @@ with side_nav_col:
             chunk_size = 5
             for start_idx in range(0, len(q_nums), chunk_size):
                 row_nums = q_nums[start_idx:start_idx + chunk_size]
-                btn_cols = st.columns(len(row_nums))
+                btn_cols = st.columns(len(row_nums), gap="small")
                 for idx_b, n in enumerate(row_nums):
                     q_obj = st.session_state.mcq_items[n - 1]
                     if is_q_graded(n):
@@ -1803,8 +1835,8 @@ with side_nav_col:
                     elif n in st.session_state.mcq_user:
                         badge = "🟦"
                     else:
-                        badge = "⬜"
-                    lbl = f"{badge}{n}"
+                        badge = ""
+                    lbl = f"{badge}{n:02d}" if not badge else f"{badge}{n}"
                     if btn_cols[idx_b].button(lbl, key=f"side_jump_{st.session_state.mcq_seed}_{n}", use_container_width=True):
                         st.session_state.mcq_current_q = n
                         st.rerun()
@@ -1814,3 +1846,33 @@ with side_nav_col:
                 st.write(", ".join(f"{n:03d}" for n in solved_nums) if solved_nums else "없음")
                 st.markdown("**⬜ 안 푼 문제**")
                 st.write(", ".join(f"{n:03d}" for n in unsolved_nums) if unsolved_nums else "없음")
+
+components.html("""
+<script>
+(function() {
+  const doc = window.parent.document;
+  function applySticky() {
+    const anchor = doc.getElementById("sticky-nav-anchor");
+    if (!anchor) return;
+    let col = anchor.parentElement;
+    while (col && col.parentElement) {
+      const parent = col.parentElement;
+      const testId = parent.getAttribute("data-testid") || "";
+      if (testId === "stHorizontalBlock" && parent.children.length >= 2 && parent.lastElementChild === col) {
+        col.style.position = "sticky";
+        col.style.top = "2.8rem";
+        col.style.alignSelf = "flex-start";
+        col.style.maxHeight = "calc(100vh - 3.5rem)";
+        col.style.overflowY = "auto";
+        col.style.zIndex = "40";
+        break;
+      }
+      col = parent;
+    }
+  }
+  applySticky();
+  const obs = new MutationObserver(applySticky);
+  obs.observe(doc.body, { childList: true, subtree: true });
+})();
+</script>
+""", height=0)
