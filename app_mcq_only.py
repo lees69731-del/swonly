@@ -11,7 +11,6 @@ st.set_page_config(
 MCQ_BANK = [
     {
         "chapter": "Ch03. 계획",
-        "tag": "2025 경간부후보",
         "question": "다음 중 소프트웨어 개발 계획 단계에서 도출해야 할 중요한 2가지 요소로 가장 올바른 것은?",
         "answer": "비용과 일정",
         "options": ["비용과 일정", "시간과 일정", "자원과 도구", "비용과 자원"],
@@ -25,7 +24,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "정보처리기사 변형",
         "question": "COCOMO 모델 중 기관 내부에서 개발된 중소 규모의 소프트웨어로 5만 라인 이하의 업무·과학기술용 소프트웨어에 적합한 유형은?",
         "answer": "Organic",
         "options": ["Organic", "Embedded", "Semi-Embedded", "Semi-Detached"],
@@ -39,7 +37,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2025 경간부후보",
         "question": "기능 점수 산출 항목 설명 중 올바른 것을 모두 고른 것은? (가) 외부 입력: 내부 파일 내용에 영향을 주는 사용자·제어 입력을 트랜잭션 단위로 카운트 (나) 외부 조회: 계산·통계·그래프·최종 보고서 등 외부 출력 제공 카운트 (다) 내부 논리 파일: 생성·사용·관리되는 사용자 데이터 및 제어 정보 그룹 카운트 (라) 외부 인터페이스 파일: 시스템 간 전달·공유되는 파일 카운트",
         "answer": "(가), (다), (라)",
         "options": ["(가), (다)", "(가), (다), (라)", "(나), (다), (라)", "(가), (나), (다), (라)"],
@@ -53,7 +50,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "정보처리기사 변형",
         "question": "비용 예측을 위한 기능 점수 방법에 대한 설명 중 가장 옳지 않은 것은?",
         "answer": "기능 점수는 원시 코드의 구현에 이용되는 프로그래밍 언어에 종속적이다.",
         "options": [
@@ -72,7 +68,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2025 군무원",
         "question": "기능 점수 산정 방법에 대한 설명 중 가장 적절하지 않은 것은?",
         "answer": "측정의 일관성을 유지하기 위해 개발 기술, 개발 방법, 품질 수준 등을 고려하지 않는다.",
         "options": [
@@ -91,7 +86,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "정보처리기사 변형",
         "question": "소프트웨어 프로젝트의 비용 결정 요소와 가장 관련이 적은 것은?",
         "answer": "하드웨어의 성능",
         "options": ["하드웨어의 성능", "개발자의 능력", "요구되는 신뢰도", "개발 제품의 복잡도"],
@@ -105,7 +99,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2025 경간부후보",
         "question": "다음 중 소프트웨어 비용 산출에 있어 하향식 산정 방법으로 가장 올바른 것을 모두 고른 것은? (가) 원시 코드 라인(LOC) 수 산정 기법 (나) 델파이 산정 기법 (다) COCOMO 산정 기법 (라) 기능점수 산정 기법 (마) 전문가 판단 산정 기법",
         "answer": "(나), (마)",
         "options": ["(가), (나)", "(나), (마)", "(나), (라), (마)", "(다), (라), (마)"],
@@ -119,7 +112,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2022 서울시",
         "question": "프로젝트 계획을 세울 때 적용하는 기법들을 순서대로 바르게 나열한 것은?",
         "answer": "WBS - CPM - Gantt Chart",
         "options": ["CPM - Gantt Chart - WBS", "WBS - CPM - Gantt Chart", "CPM - WBS - Gantt Chart", "WBS - Gantt Chart - CPM"],
@@ -133,7 +125,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "정보처리기사 변형",
         "question": "소프트웨어에서 각 기능의 원시 코드 라인수의 비관치, 낙관치, 기대치를 측정하여 예측치를 구하고 이를 이용하여 비용을 산정하는 기법은?",
         "answer": "LOC 기법",
         "options": ["LOC 기법", "델파이 기법", "전문가 감정 기법", "Effort Per Task 기법"],
@@ -147,7 +138,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2024 국가직",
         "question": "계약 기간 10개월, 추정 소스코드 100,000 LOC, 개발자 1인당 월평균 생산성 1,000 LOC/MM, 현재 개발자 수 7명일 때 계약 기간 내 수행을 위해 추가로 투입될 최소 개발 인원은?",
         "answer": "3명",
         "options": ["3명", "4명", "5명", "6명"],
@@ -161,7 +151,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2026 경간부후보",
         "question": "프로젝트 복잡도 계수 1.3, 유지보수 인력 전체의 20% 추가, 개발자 1인당 평균 생산성 800 LOC/MM, 예상 LOC 120,000일 때 총 MM(Man-Month)으로 가장 적절한 것은?",
         "answer": "234",
         "options": ["39", "162", "195", "234"],
@@ -175,7 +164,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2024 국가직",
         "question": "작업 A(2개월, 선행 -), B(4개월, 선행 A), C(5개월, 선행 A), D(2개월, 선행 C,E), E(2개월, 선행 B), F(2개월, 선행 B), G(1개월, 선행 E), H(2개월, 선행 F), I(1개월, 선행 D,G,H), J(2개월, 선행 I) 일정표에서 옳지 않은 것은?",
         "answer": "D 작업은 임계 경로에 포함되지 않는다.",
         "options": [
@@ -194,7 +182,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "정보처리기사 변형",
         "question": "위험 관리의 일반적인 절차로 적합한 것은?",
         "answer": "위험 식별 → 위험 분석 및 평가 → 위험 관리 계획 → 위험 감시 및 조치",
         "options": [
@@ -213,7 +200,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2026 경간부후보",
         "question": "소프트웨어 개발 비용 계산을 위해 사용하는 델파이(Delphi) 기법에 대한 설명으로 가장 적절하지 않은 것은?",
         "answer": "전문가 의견을 조정자가 수집하고 이를 조정하는 상향식 방법이다.",
         "options": [
@@ -232,7 +218,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "정보처리기사 변형",
         "question": "프로젝트에 내재된 위험 요소를 인식하고 그 영향을 분석하여 이를 관리하는 활동으로서, 프로젝트를 성공시키기 위해 위험 요소를 사전에 예측·대비하는 모든 기술과 활동을 포함하는 것은?",
         "answer": "Risk Analysis",
         "options": ["Risk Analysis", "Waterfall Model", "Critical Path Method", "Work Breakdown Structure"],
@@ -246,7 +231,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2024 국7전",
         "question": "타당성 분석 중 프로젝트가 관련 법령 및 저작권·오픈소스 라이선스를 위반하지 않는지 검토하는 영역은?",
         "answer": "법적 타당성",
         "options": ["법적 타당성", "경제적 타당성", "기술적 타당성", "일정 타당성"],
@@ -260,7 +244,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2022 국가직",
         "question": "타당성 분석 중 투자 비용 대비 기대 이익과 시장성을 분석해 경영 의사결정을 지원하는 영역은?",
         "answer": "경제적 타당성",
         "options": ["경제적 타당성", "기술적 타당성", "법적 타당성", "운영적 타당성"],
@@ -274,7 +257,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2025 군무원",
         "question": "보유 기술력, 개발 환경, 프로토타입 검증 등을 통해 시스템 구현 가능성을 검토하는 영역은?",
         "answer": "기술적 타당성",
         "options": ["기술적 타당성", "경제적 타당성", "법적 타당성", "재무 타당성"],
@@ -288,7 +270,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2024 경찰간부후보",
         "question": "지연되는 소프트웨어 개발 프로젝트에 인력을 뒤늦게 투입하면 신규 인력 교육과 의사소통 증가로 오히려 일정이 늦어진다는 법칙은?",
         "answer": "Brooks의 법칙",
         "options": ["Brooks의 법칙", "Boehm의 법칙", "Moore의 법칙", "Conway의 법칙"],
@@ -302,7 +283,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2022 서울시",
         "question": "상향식(Bottom-Up) 비용 산정 기법에 대한 설명으로 가장 적절한 것은?",
         "answer": "세부 작업 단위별로 비용을 산정한 뒤 이를 합산하여 전체 프로젝트 비용을 도출한다.",
         "options": [
@@ -321,7 +301,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "정보처리기사 변형",
         "question": "원시 코드 라인 수(LOC) 기법에서 낙관치(a), 중간치(m), 비관치(b)를 이용한 기대치 산출 공식으로 옳은 것은?",
         "answer": "(a + 4m + b) / 6",
         "options": ["(a + 4m + b) / 6", "(a + 2m + b) / 4", "(a + m + b) / 3", "(2a + 3m + b) / 6"],
@@ -335,7 +314,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2024 국가직",
         "question": "COCOMO 모델에서 50 KDSI 이하의 중소 규모 업무용 소프트웨어에 해당하는 유형은?",
         "answer": "단순형(Organic)",
         "options": ["단순형(Organic)", "중간형(Semi-detached)", "내장형(Embedded)", "합성형(Composition)"],
@@ -349,7 +327,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2025 경간부후보",
         "question": "COCOMO 모델에서 300 KDSI 이상이며 하드웨어와 긴밀히 결합된 실시간 제어 SW 유형은?",
         "answer": "내장형(Embedded)",
         "options": ["내장형(Embedded)", "단순형(Organic)", "중간형(Semi-detached)", "응용형(Application)"],
@@ -363,7 +340,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2022 서울시",
         "question": "COCOMO II 모델 중 화면·보고서·컴포넌트 등 객체 점수를 기반으로 규모를 추정하는 모델은?",
         "answer": "애플리케이션 합성 모델",
         "options": ["애플리케이션 합성 모델", "초기 설계 모델", "구조 설계 이후 모델", "단순형 모델"],
@@ -377,7 +353,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2024 국7전",
         "question": "기능 점수(FP)에서 개발 대상 시스템 내부 DB에 생성·유지관리되는 사용자 데이터·제어 정보 그룹은?",
         "answer": "내부 논리 파일(ILF)",
         "options": ["내부 논리 파일(ILF)", "외부 인터페이스 파일(EIF)", "외부 입력(EI)", "외부 조회(EQ)"],
@@ -391,7 +366,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2023 경찰간부후보",
         "question": "외부 시스템에서 유지관리하며 본 시스템은 참조만 하는 데이터 파일은?",
         "answer": "외부 인터페이스 파일(EIF)",
         "options": ["외부 인터페이스 파일(EIF)", "내부 논리 파일(ILF)", "외부 입력(EI)", "외부 출력(EO)"],
@@ -405,7 +379,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2025 군무원",
         "question": "프로젝트 작업을 계층적으로 세분화한 구조도로 최하위 단위를 작업 패키지라고 하는 도구는?",
         "answer": "WBS(Work Breakdown Structure)",
         "options": ["WBS(Work Breakdown Structure)", "Gantt Chart", "DFD", "ERD"],
@@ -419,7 +392,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2024 국가직",
         "question": "네트워크 일정 계획에서 여유 시간(Slack Time)이 0인 작업들로 이어져 전체 최단 완료 기간을 결정하는 경로는?",
         "answer": "임계 경로(Critical Path)",
         "options": ["임계 경로(Critical Path)", "단축 경로", "병렬 경로", "보조 경로"],
@@ -433,7 +405,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2022 서울시",
         "question": "시간 축에 따라 작업 일정을 막대 형태로 표현해 계획 대비 진척도를 파악하기 쉬운 차트는?",
         "answer": "간트 차트(Gantt Chart)",
         "options": ["간트 차트(Gantt Chart)", "CPM 네트워크", "자료 사전(DD)", "유스케이스 다이어그램"],
@@ -447,7 +418,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "정보처리기사 변형",
         "question": "COCOMO 모델에서 50~300 KDSI 규모이며 중간 정도의 복잡도와 트랜잭션 처리 특성을 가지는 유형은?",
         "answer": "중간형(Semi-Detached)",
         "options": ["중간형(Semi-Detached)", "단순형(Organic)", "내장형(Embedded)", "초기설계형(Early Design)"],
@@ -461,7 +431,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2025 경간부후보",
         "question": "기능 점수(FP)에서 시스템 외부에서 입력되는 데이터나 제어 정보를 처리하여 내부 파일 상태를 갱신·추가·삭제하는 트랜잭션은?",
         "answer": "외부 입력(EI)",
         "options": ["외부 입력(EI)", "외부 출력(EO)", "외부 조회(EQ)", "내부 논리 파일(ILF)"],
@@ -475,7 +444,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2024 국가직",
         "question": "기능 점수(FP)에서 별도의 수학적 계산이나 파생 논리 없이 입력 조건에 따라 데이터를 검색하여 결과를 제공하는 트랜잭션은?",
         "answer": "외부 조회(EQ)",
         "options": ["외부 조회(EQ)", "외부 입력(EI)", "외부 출력(EO)", "외부 인터페이스 파일(EIF)"],
@@ -489,7 +457,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2023 경찰간부후보",
         "question": "기능 점수(FP)에서 단순 검색을 넘어 합계·평균·통계·파생 값 계산 등 가공된 데이터를 외부로 내보내는 트랜잭션은?",
         "answer": "외부 출력(EO)",
         "options": ["외부 출력(EO)", "외부 조회(EQ)", "외부 입력(EI)", "내부 논리 파일(ILF)"],
@@ -503,7 +470,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2025 군무원",
         "question": "하향식(Top-Down) 비용 산정 기법에 속하는 것은?",
         "answer": "델파이 기법",
         "options": ["델파이 기법", "LOC 산정 기법", "COCOMO 산정 기법", "기능 점수(FP) 산정 기법"],
@@ -517,7 +483,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2022 서울시",
         "question": "일정 계획에서 작업 완료가 늦어지더라도 전체 프로젝트 완료일이나 후속 작업의 가장 빠른 시작일에 영향을 주지 않는 여유 시간은?",
         "answer": "여유 시간(Slack Time / Float)",
         "options": ["여유 시간(Slack Time / Float)", "임계 경로(Critical Path)", "마일스톤(Milestone)", "리드 타임(Lead Time)"],
@@ -531,7 +496,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2024 국7전",
         "question": "소프트웨어 위험 관리에서 식별된 위험의 발생 확률과 손실 정도(영향도)를 곱해 우선순위를 매기는 활동은?",
         "answer": "위험 분석 및 평가",
         "options": ["위험 분석 및 평가", "위험 회피 및 전가", "위험 감시 및 보고", "형상 통제 및 감사"],
@@ -545,7 +509,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "정보처리기사 변형",
         "question": "타당성 분석 중 새 시스템을 도입했을 때 현업 조직과 사용자가 실제로 잘 수용하고 운용할 수 있는지 검토하는 영역은?",
         "answer": "운영적 타당성",
         "options": ["운영적 타당성", "법적 타당성", "재무적 타당성", "단위 타당성"],
@@ -559,7 +522,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2025 경간부후보",
         "question": "프로젝트 관리에서 주요 단계의 완료나 중요 의사결정 시점을 표시하는 기준점은?",
         "answer": "마일스톤(Milestone)",
         "options": ["마일스톤(Milestone)", "크래싱(Crashing)", "패스트 트래킹(Fast Tracking)", "베이스라인(Baseline)"],
@@ -573,7 +535,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2024 국가직",
         "question": "일정 단축 기법 중 원래 순차적으로 진행하던 작업을 일부 병행 수행하여 전체 기간을 앞당기는 기법은?",
         "answer": "패스트 트래킹(Fast Tracking)",
         "options": ["패스트 트래킹(Fast Tracking)", "크래싱(Crashing)", "스무딩(Smoothing)", "레벨링(Levelling)"],
@@ -587,7 +548,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch03. 계획",
-        "tag": "2023 경찰간부후보",
         "question": "소프트웨어 공수(Effort)를 나타낼 때 '1명이 1개월 동안 수행할 수 있는 작업량'을 뜻하는 단위는?",
         "answer": "MM(Man-Month)",
         "options": ["MM(Man-Month)", "FP(Function Point)", "MTBF", "KDSI"],
@@ -601,7 +561,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2024 국7전",
         "question": "요구사항의 특성에 대한 설명으로 옳지 않은 것은?",
         "answer": "비기능적 요구사항인 MTBF는 (MTTF + MTTR)로 나타낸다.",
         "options": [
@@ -620,7 +579,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 국가직",
         "question": "소프트웨어의 요구사항 수집 및 기술에 대한 설명으로 옳지 않은 것은?",
         "answer": "수집한 요구사항은 프로그래밍 언어를 이용해서 구체적으로 기술한다.",
         "options": [
@@ -639,7 +597,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2024 경찰간부후보",
         "question": "호텔 예약 시스템을 개발할 때, 기능 요구사항으로 적절하지 않은 것은?",
         "answer": "시스템의 날짜 표기는 표준에 따라 YYYY-MM-DD 형식으로 제공해야 한다.",
         "options": [
@@ -658,7 +615,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2024 군무원",
         "question": "영화 예매 시스템의 기능 요구사항으로 가장 적절하지 않은 것은?",
         "answer": "시스템 장애로 인한 예매 불가 시간이 월 1시간을 넘지 않아야 한다.",
         "options": [
@@ -677,7 +633,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "정보처리기사 변형",
         "question": "다음 중 비기능 요구사항에 대한 설명으로 옳은 것은?",
         "answer": "차량 대여 시스템에서 제공하는 모든 화면은 3초 안에 사용자에게 보여야 한다는 것은 비기능 요구사항에 해당한다.",
         "options": [
@@ -696,7 +651,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2025 경찰간부후보",
         "question": "기능적 요구사항과 비기능적 요구사항 분류로 가장 옳은 것은? (가) 버튼은 하단 중앙 배치 (나) 검색 결과 3초 이내 표시 (다) 보안성 요구 만족 (라) 입력값 범위·단위 설정 (마) 사용자 권한 분류 (바) 가용성 90% 이상",
         "answer": "기능적: (라), (마) / 비기능적: (가), (나), (다), (바)",
         "options": [
@@ -715,7 +669,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 서울시",
         "question": "기능적 요구사항과 비기능적 요구사항에 대한 설명으로 가장 옳지 않은 것은?",
         "answer": "비기능적 요구사항은 기능적 요구사항보다 구현해야 하는 우선순위가 낮은 기능에 대한 요구사항을 포함한다.",
         "options": [
@@ -734,7 +687,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2025 경찰간부후보",
         "question": "고장 간 평균 시간(MTBF) 250시간, 평균 수리 시간(MTTR) 40시간인 SW에서 MTTF를 380시간으로 향상시켰을 때 개선 전과 개선 후의 가용성은? (소수점 이하 반올림)",
         "answer": "86%, 90%",
         "options": ["84%, 90%", "86%, 90%", "84%, 89%", "86%, 89%"],
@@ -748,7 +700,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2021 군무원",
         "question": "365일 24시간 운영하는 시스템에서 1차 장애 1시간, 2차 장애 1시간, 3차 장애 3시간, 4차 장애 3시간이 발생했다면 MTTR로 가장 적절한 값은?",
         "answer": "2시간",
         "options": ["1시간", "2시간", "3시간", "4시간"],
@@ -762,7 +713,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2023 경찰간부후보",
         "question": "소프트웨어 요구사항 명세서의 내용으로 적절하지 않은 것은?",
         "answer": "시스템의 페이지는 최대한 빨리 화면에 출력되어야 한다.",
         "options": [
@@ -781,7 +731,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 국가직",
         "question": "유스케이스 명세서를 구성하는 항목에 대한 설명으로 옳지 않은 것은?",
         "answer": "기능 요구사항은 성능, 신뢰성, 보안성, 가용성 등 비기능 요구 품질 요소를 나타낸다.",
         "options": [
@@ -800,7 +749,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 국가직",
         "question": "유스케이스 다이어그램에 대한 설명으로 옳지 않은 것은?",
         "answer": "시스템 외부의 액터들은 서로 관계를 형성하지 않는다.",
         "options": [
@@ -819,7 +767,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 군무원",
         "question": "관리자는 '도서 등록' 수행, 사용자는 '도서 대출' 수행, 대출·등록 전 '도서 검색' 수행 요구사항으로 작성한 유스케이스 다이어그램에서 공통 필수 수행 관계는?",
         "answer": "<<include>>",
         "options": ["<<include>>", "<<extend>>", "<<generalize>>", "<<uses-ext>>"],
@@ -833,7 +780,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2021 국가직",
         "question": "유스케이스 다이어그램에서 '계좌이체'와 '해외이체'가 일반화 화살표로 연결되고, '인증'이 <<include>>, '추가이체'가 <<extend>>로 연결된 구조에 대한 설명으로 옳지 않은 것은?",
         "answer": "'인증' 유스케이스는 '계좌조회'와 '계좌이체' 유스케이스에 반드시 포함되어 수행된다.",
         "options": [
@@ -846,13 +792,12 @@ MCQ_BANK = [
         "option_explanations": {
             "'인증' 유스케이스는 '계좌조회'와 '계좌이체' 유스케이스에 반드시 포함되어 수행된다.": "정답입니다.",
             "'계좌이체'는 '해외이체'보다 일반화된 유스케이스에 해당한다.": "오답입니다.",
-            "'계좌이체' 유스케이스 수행 시 조건에 따라 '추가이체' 유스케이스가 확장 수행될 수 있다.": "오답입니다.",
+            "'계좌이체' 유스케이스 수행 시 조건에 따라 '추가이체' 유스케이스가 확장 수행될 수 있다.", "오답입니다.",
             "'계좌조회', '계좌이체', '해외이체' 유스케이스는 '사용자' 액터와 연관된다.": "오답입니다.",
         },
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "정보처리기사 변형",
         "question": "자료 흐름도(DFD)를 작성하는데 지침이 될 수 없는 항목은?",
         "answer": "자료 흐름은 처리(Process)를 거쳐 변환될 때마다 새로운 이름을 부여한다.",
         "options": [
@@ -871,7 +816,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "정보처리기사 변형",
         "question": "다음 중 요구사항 모델링에 활용되지 않는 것은?",
         "answer": "에자일 방법",
         "options": ["에자일 방법", "상태 다이어그램", "시퀀스 다이어그램", "유스케이스 다이어그램"],
@@ -885,7 +829,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 서울시",
         "question": "소프트웨어 요구사항 명세서의 항목에 해당하지 않는 것은?",
         "answer": "소프트웨어 개발 일정",
         "options": ["소프트웨어 개발 일정", "사용자 요구사항 정의", "시스템 아키텍처", "인터페이스 요구사항"],
@@ -899,7 +842,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2024 국7전",
         "question": "요구분석 단계에서 산출되는 핵심 문서로 사용자와 개발자 간 합의 및 계약 기준이 되는 문서는?",
         "answer": "요구분석명세서(SRS)",
         "options": ["요구분석명세서(SRS)", "작업 분할 구조도", "간트 차트", "원시 코드 명세서"],
@@ -913,7 +855,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 국가직",
         "question": "요구사항 수집 시 가장 먼저 기존 업무 매뉴얼이나 입출력 장표 등 기존 자료를 수집·분석하는 이유는?",
         "answer": "업무 배경과 용어, 현행 프로세스를 먼저 파악해 인터뷰·설문의 효율과 정확도를 높이기 위함이다.",
         "options": [
@@ -932,7 +873,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2025 경간부후보",
         "question": "요구분석 절차의 4단계로 올바른 것은?",
         "answer": "자료 수집 → 요구사항 도출 → 문서화 → 검증",
         "options": ["자료 수집 → 요구사항 도출 → 문서화 → 검증", "문서화 → 자료 수집 → 검증 → 도출", "검증 → 문서화 → 도출 → 자료 수집", "도출 → 검증 → 자료 수집 → 문서화"],
@@ -946,7 +886,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2024 경찰간부후보",
         "question": "수리 불가능한 시스템이나 구성 요소에서 고장이 발생할 때까지의 평균 시간을 나타내는 지표는?",
         "answer": "MTTF",
         "options": ["MTTF", "MTTR", "MTBF", "EAF"],
@@ -960,7 +899,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 서울시",
         "question": "가용성(Availability)을 계산하는 올바른 수식은?",
         "answer": "MTBF / (MTBF + MTTR)",
         "options": ["MTBF / (MTBF + MTTR)", "MTTR / (MTBF + MTTR)", "(MTBF + MTTR) / MTTR", "MTTR / MTBF"],
@@ -974,7 +912,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "정보처리기사 변형",
         "question": "자료 사전(DD)에서 나열된 항목 중 하나만을 선택함을 나타내는 기호는?",
         "answer": "[ | ]",
         "options": ["[ | ]", "{ }", "( )", "* *"],
@@ -988,7 +925,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2024 국가직",
         "question": "유스케이스 다이어그램에서 여러 유스케이스에 공통으로 포함·호출되는 기능을 연결하는 관계는?",
         "answer": "<<include>>",
         "options": ["<<include>>", "<<extend>>", "일반화(Generalization)", "연관(Association)"],
@@ -1002,7 +938,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2025 군무원",
         "question": "유스케이스 다이어그램에서 기본 기능에 선택적·조건부 기능을 추가 확장할 때 사용하는 관계는?",
         "answer": "<<extend>>",
         "options": ["<<extend>>", "<<include>>", "의존(Dependency)", "실체화(Realization)"],
@@ -1016,7 +951,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2023 경찰간부후보",
         "question": "요구사항 간에 서로 모순되거나 충돌하는 내용이 없어야 한다는 요구분석명세서의 특성은?",
         "answer": "일관성(Consistency)",
         "options": ["일관성(Consistency)", "추적 가능성", "완전성", "모호성"],
@@ -1030,7 +964,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 국가직",
         "question": "요구사항이 테스트나 점검을 통해 충족 여부를 객관적으로 판정할 수 있어야 한다는 특성은?",
         "answer": "검증 가능성(Verifiability)",
         "options": ["검증 가능성(Verifiability)", "비정형성", "임의성", "종속성"],
@@ -1044,7 +977,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "정보처리기사 변형",
         "question": "자료 사전(DD)에서 해당 항목이 0회 이상 반복될 수 있음을 나타내는 기호는?",
         "answer": "{ }",
         "options": ["{ }", "[ | ]", "( )", "= "],
@@ -1058,7 +990,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2024 국가직",
         "question": "자료 사전(DD)에서 생략 가능한 선택 항목을 묶어 표기할 때 사용하는 기호는?",
         "answer": "( )",
         "options": ["( )", "{ }", "[ | ]", "+"],
@@ -1072,7 +1003,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2025 경간부후보",
         "question": "자료 사전(DD)에서 항목을 연결하거나 결합함을 나타내는 연산 기호는?",
         "answer": "+",
         "options": ["+", "=", "{ }", "( )"],
@@ -1086,7 +1016,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2023 경찰간부후보",
         "question": "자료 흐름도(DFD)의 4가지 기본 구성 요소가 아닌 것은?",
         "answer": "클래스(Class)",
         "options": ["클래스(Class)", "프로세스(Process)", "자료 흐름(Data Flow)", "자료 저장소(Data Store)"],
@@ -1100,7 +1029,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 서울시",
         "question": "요구사항 검증 활동 중 명세서를 바탕으로 실제 사용자 시나리오나 테스트 케이스를 작성해 결함을 찾는 기법은?",
         "answer": "프로토타이핑 / 인수 테스트 기준 검토",
         "options": ["프로토타이핑 / 인수 테스트 기준 검토", "원시 코드 난독화", "레지스터 할당", "캐시 플러싱"],
@@ -1114,7 +1042,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "정보처리기사 변형",
         "question": "비기능 요구사항 중 시스템의 정당한 사용자만 데이터와 기능에 접근하도록 통제하는 특성은?",
         "answer": "보안성(Security)",
         "options": ["보안성(Security)", "이식성(Portability)", "처리량(Throughput)", "지연 시간(Latency)"],
@@ -1128,7 +1055,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2024 국7전",
         "question": "비기능 요구사항 중 기존 소프트웨어를 다른 운영체제나 하드웨어 환경으로 옮겨 실행할 수 있는 정도는?",
         "answer": "이식성(Portability)",
         "options": ["이식성(Portability)", "가용성(Availability)", "확장성(Scalability)", "무결성(Integrity)"],
@@ -1142,7 +1068,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2025 군무원",
         "question": "비기능 요구사항 중 부하 증가에 따라 자원이나 노드를 늘려 처리 능력을 감당할 수 있는 특성은?",
         "answer": "확장성(Scalability)",
         "options": ["확장성(Scalability)", "가역성(Reversibility)", "모호성(Ambiguity)", "중복성(Redundancy)"],
@@ -1156,7 +1081,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2024 국가직",
         "question": "요구사항 명세서의 '추적 가능성(Traceability)'이 의미하는 바로 가장 적절한 것은?",
         "answer": "요구사항의 출처와 설계·구현·테스트 산출물 간의 연결 관계를 추적할 수 있는 성질",
         "options": [
@@ -1175,7 +1099,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 국가직",
         "question": "소프트웨어 요구사항이 누락 없이 모두 기술되었는지를 뜻하는 요구사항 명세서의 특성은?",
         "answer": "완전성(Completeness)",
         "options": ["완전성(Completeness)", "일관성(Consistency)", "수정 용이성", "독립성"],
@@ -1189,7 +1112,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "정보처리기사 변형",
         "question": "유스케이스 다이어그램에서 시스템 경계 밖에 위치하며 시스템과 정보를 주고받는 사람이나 외부 장치는?",
         "answer": "액터(Actor)",
         "options": ["액터(Actor)", "모듈(Module)", "패키지(Package)", "노드(Node)"],
@@ -1203,7 +1125,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2025 경간부후보",
         "question": "시퀀스 다이어그램에서 객체 간의 시간 순서에 따른 메시지 흐름을 표현할 때 수직으로 내려오는 선은?",
         "answer": "생명선(Lifeline)",
         "options": ["생명선(Lifeline)", "활성화 상자", "병합 게이트웨이", "참조 프레임"],
@@ -1217,7 +1138,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2023 경찰간부후보",
         "question": "상태 다이어그램에서 객체가 특정 이벤트나 조건에 의해 한 상태에서 다른 상태로 전이할 때 표시하는 요소는?",
         "answer": "상태 전이(Transition)",
         "options": ["상태 전이(Transition)", "생명선(Lifeline)", "스윔레인(Swimlane)", "작업 패키지"],
@@ -1231,7 +1151,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2024 국가직",
         "question": "수리 가능한 시스템이나 장비가 고장 난 뒤 수리를 완료하여 정상 상태로 복구되기까지 걸리는 평균 시간은?",
         "answer": "MTTR",
         "options": ["MTTR", "MTTF", "MTBF", "LOC"],
@@ -1245,7 +1164,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2025 군무원",
         "question": "요구사항 도출 기법 중 이해당사자들이 자유롭게 아이디어를 쏟아내고 비판은 보류하며 다양한 요구를 끌어내는 기법은?",
         "answer": "브레인스토밍(Brainstorming)",
         "options": ["브레인스토밍(Brainstorming)", "데시전 트리(Decision Tree)", "임계 경로법(CPM)", "퍼지 제어(Fuzzy Control)"],
@@ -1259,7 +1177,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "2022 서울시",
         "question": "자료 사전(DD)에서 등호(=) 기호가 의미하는 바로 가장 적절한 것은?",
         "answer": "좌변의 자료 항목이 우변의 요소들로 구성·정의됨을 나타낸다.",
         "options": [
@@ -1278,7 +1195,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch04. 요구분석",
-        "tag": "정보처리기사 변형",
         "question": "유스케이스 다이어그램에서 하위 유스케이스가 상위 유스케이스의 행위·관계를 물려받는 상속 구조는?",
         "answer": "일반화(Generalization)",
         "options": ["일반화(Generalization)", "<<include>>", "<<extend>>", "연관(Association)"],
@@ -1292,7 +1208,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "정보처리기사 변형",
         "question": "모듈의 독립성을 높이기 위해 내부 구성 요소 간 밀접도는 강하게 유지하고 모듈 간 의존도는 낮추는 설계 핵심 원리는?",
         "answer": "응집도와 결합도의 관계성",
         "options": ["응집도와 결합도의 관계성", "델파이 비용 산정법", "정형 명세 검증법", "브룩스의 인력 투입법"],
@@ -1306,7 +1221,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국가직 변형",
         "question": "한 모듈이 단일 기능을 수행하도록 구성하여 응집도를 극대화하고, 다른 모듈과는 필요한 매개변수만 주고받아 결합도를 최소화하는 설계 기준은?",
         "answer": "응집도와 결합도의 관계성",
         "options": ["응집도와 결합도의 관계성", "간이 기능 점수 보정법", "유스케이스 정련 기법", "임계 경로 단축 기법"],
@@ -1320,7 +1234,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "정보처리기사 변형",
         "question": "배우기 쉬움, 일관성 유지, 입력 작업 최소화, 오류 되돌리기(Undo), 삭제 시 재확인 요구 등을 모두 포괄하는 설계 기준은?",
         "answer": "사용자 인터페이스 설계 지침",
         "options": ["사용자 인터페이스 설계 지침", "간이 기능 점수 가중치표", "COCOMO 노력 조정 계수", "요구분석명세서 무모순성"],
@@ -1334,7 +1247,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국가직 변형",
         "question": "초보자를 위한 메뉴와 숙련자를 위한 단축키를 함께 제공하고, 기본값(Default) 및 자동 완성 기능을 지원하는 기준은?",
         "answer": "사용자 인터페이스 설계 지침",
         "options": ["사용자 인터페이스 설계 지침", "구조적 자료 흐름도 규칙", "위험 감시 절차표", "법적 타당성 점검표"],
@@ -1348,7 +1260,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2023 경찰간부후보",
         "question": "Shape 클래스에 area(int len)와 area(int width, int height)가 있고, Circle extends Shape에 area(int radius)가 있을 때 오버로딩과 오버라이딩 짝으로 적절한 것은?",
         "answer": "오버로딩: Shape의 area(1개/2개 인자) / 오버라이딩: Circle의 area(radius)",
         "options": [
@@ -1367,7 +1278,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "정보처리기사 변형",
         "question": "UI의 종류로 멀티 터치, 동작 인식 등 사용자의 자연스러운 움직임을 인식하여 서로 주고받는 정보를 제공하는 사용자 인터페이스는?",
         "answer": "NUI(Natural User Interface)",
         "options": ["NUI(Natural User Interface)", "OUI(Organic User Interface)", "CLI(Command Line Interface)", "GUI(Graphical User Interface)"],
@@ -1381,7 +1291,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "정보처리기사 변형",
         "question": "파이프 필터 형태의 소프트웨어 아키텍처에 대한 설명으로 옳은 것은?",
         "answer": "서브 시스템이 입력 데이터를 받아 처리하고 결과를 다음 서브 시스템으로 넘겨주는 과정을 반복한다.",
         "options": [
@@ -1400,7 +1309,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국가직",
         "question": "C 언어로 작성된 int sum_array(int *arr, int length) 함수에 int a[10] 배열과 길이 10을 인자로 넘겨 합계를 구하는 코드에서 나타나는 결합도로 옳은 것은?",
         "answer": "데이터 결합도",
         "options": ["제어 결합도", "외부 결합도", "스탬프 결합도", "데이터 결합도"],
@@ -1414,7 +1322,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국7전",
         "question": "복잡한 문제를 작은 하위 문제로 나누어 해결한 뒤 결합하는 설계 원리는?",
         "answer": "분할과 정복(Divide & Conquer)",
         "options": ["분할과 정복(Divide & Conquer)", "내용 결합", "우연적 응집", "연산자 중복정의"],
@@ -1428,7 +1335,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2022 국가직",
         "question": "객체의 속성과 메서드를 하나로 묶고, 외부에서 내부 데이터에 직접 접근하지 못하도록 감추는 설계 원리와 관련 깊은 개념은?",
         "answer": "캡슐화와 정보은닉",
         "options": ["캡슐화와 정보은닉", "공통 결합과 제어 결합", "간트 차트와 CPM", "델파이와 LOC"],
@@ -1442,7 +1348,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2025 경간부후보",
         "question": "응집도(Cohesion)의 수준이 가장 높은 것부터 낮은 것 순서로 옳은 것은?",
         "answer": "기능적 > 순차적 > 교환적 > 절차적 > 시간적 > 논리적 > 우연적",
         "options": [
@@ -1461,7 +1366,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 경찰간부후보",
         "question": "결합도(Coupling)가 가장 낮은(좋은) 것부터 가장 높은(나쁜) 것 순서로 옳은 것은?",
         "answer": "데이터 < 스탬프 < 제어 < 외부 < 공통 < 내용",
         "options": [
@@ -1480,7 +1384,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2022 서울시",
         "question": "한 모듈이 다른 모듈의 내부 구현이나 변수 상태를 직접 변경할 때 발생하는 결합도는?",
         "answer": "내용 결합(Content Coupling)",
         "options": ["내용 결합(Content Coupling)", "데이터 결합(Data Coupling)", "스탬프 결합(Stamp Coupling)", "제어 결합(Control Coupling)"],
@@ -1494,7 +1397,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "정보처리기사 변형",
         "question": "모듈 간 제어 플래그(flag)나 스위치를 넘겨 상대 모듈의 실행 흐름을 제어하는 결합도는?",
         "answer": "제어 결합(Control Coupling)",
         "options": ["제어 결합(Control Coupling)", "데이터 결합(Data Coupling)", "스탬프 결합(Stamp Coupling)", "공통 결합(Common Coupling)"],
@@ -1508,7 +1410,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국7전",
         "question": "모듈 간 자료구조(레코드·배열 등)를 전달할 때, 실제로는 그중 일부 필드만 사용하는 경우 나타나는 결합도는?",
         "answer": "스탬프 결합(Stamp Coupling)",
         "options": ["스탬프 결합(Stamp Coupling)", "데이터 결합(Data Coupling)", "제어 결합(Control Coupling)", "외부 결합(External Coupling)"],
@@ -1522,7 +1423,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2025 군무원",
         "question": "여러 모듈이 동일한 전역 데이터 영역(전역 변수·공통 블록)을 공유하면서 발생하는 결합도는?",
         "answer": "공통 결합(Common Coupling)",
         "options": ["공통 결합(Common Coupling)", "데이터 결합(Data Coupling)", "스탬프 결합(Stamp Coupling)", "제어 결합(Control Coupling)"],
@@ -1536,7 +1436,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2023 경찰간부후보",
         "question": "모듈 외부에 선언된 외부 변수나 외부 장치·통신 프로토콜을 공유할 때 나타나는 결합도는?",
         "answer": "외부 결합(External Coupling)",
         "options": ["외부 결합(External Coupling)", "데이터 결합(Data Coupling)", "절차적 결합", "순차적 결합"],
@@ -1550,7 +1449,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2022 국가직",
         "question": "한 모듈의 출력 데이터가 다음 모듈의 입력 데이터로 흘러가는 형태로 구성된 응집도는?",
         "answer": "순차적 응집(Sequential Cohesion)",
         "options": ["순차적 응집(Sequential Cohesion)", "우연적 응집(Coincidental Cohesion)", "논리적 응집(Logical Cohesion)", "시간적 응집(Temporal Cohesion)"],
@@ -1564,7 +1462,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국가직",
         "question": "동일한 입력 데이터나 출력 데이터를 공유하여 같은 자료구조를 다루는 요소들을 묶은 응집도는?",
         "answer": "교환적 응집(Communicational Cohesion)",
         "options": ["교환적 응집(Communicational Cohesion)", "시간적 응집(Temporal Cohesion)", "절차적 응집(Procedural Cohesion)", "우연적 응집(Coincidental Cohesion)"],
@@ -1578,7 +1475,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2025 경간부후보",
         "question": "여러 기능을 특정 순서(제어 흐름)에 따라 수행하기 위해 묶어 놓은 응집도는?",
         "answer": "절차적 응집(Procedural Cohesion)",
         "options": ["절차적 응집(Procedural Cohesion)", "기능적 응집(Functional Cohesion)", "교환적 응집(Communicational Cohesion)", "우연적 응집(Coincidental Cohesion)"],
@@ -1592,7 +1488,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2022 서울시",
         "question": "초기화, 로그 정리, 자원 해제 등 특정 시점(시간대)에 함께 실행되어야 하는 작업들을 묶은 응집도는?",
         "answer": "시간적 응집(Temporal Cohesion)",
         "options": ["시간적 응집(Temporal Cohesion)", "기능적 응집(Functional Cohesion)", "순차적 응집(Sequential Cohesion)", "교환적 응집(Communicational Cohesion)"],
@@ -1606,7 +1501,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "정보처리기사 변형",
         "question": "유사한 성격이나 분류(예: 각종 입출력·각종 오류 처리)를 기준으로 기능들을 묶었으나 실제 실행은 선택되는 응집도는?",
         "answer": "논리적 응집(Logical Cohesion)",
         "options": ["논리적 응집(Logical Cohesion)", "기능적 응집(Functional Cohesion)", "순차적 응집(Sequential Cohesion)", "교환적 응집(Communicational Cohesion)"],
@@ -1620,7 +1514,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국7전",
         "question": "서로 관련 없는 기능들을 무작위로 한 모듈에 모아 둔 가장 낮은 수준의 응집도는?",
         "answer": "우연적 응집(Coincidental Cohesion)",
         "options": ["우연적 응집(Coincidental Cohesion)", "기능적 응집(Functional Cohesion)", "순차적 응집(Sequential Cohesion)", "절차적 응집(Procedural Cohesion)"],
@@ -1634,7 +1527,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2025 군무원",
         "question": "모듈이 단 하나의 명확한 목적과 기능을 수행하도록 구성된 가장 바람직한 응집도는?",
         "answer": "기능적 응집(Functional Cohesion)",
         "options": ["기능적 응집(Functional Cohesion)", "논리적 응집(Logical Cohesion)", "시간적 응집(Temporal Cohesion)", "우연적 응집(Coincidental Cohesion)"],
@@ -1648,7 +1540,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2023 경찰간부후보",
         "question": "애플리케이션을 모델(데이터·비즈니스 로직), 뷰(화면), 컨트롤러(요청 제어)로 분리해 결합도를 낮추는 아키텍처 패턴은?",
         "answer": "MVC 패턴",
         "options": ["MVC 패턴", "파이프-필터 패턴", "마스터-슬레이브 패턴", "배치 처리 패턴"],
@@ -1662,7 +1553,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2022 국가직",
         "question": "시스템을 프레젠테이션·비즈니스·데이터 접근 등 수평적 계층으로 나누고 상위 계층이 하위 계층을 이용하는 구조는?",
         "answer": "계층형 아키텍처(Layered Architecture)",
         "options": ["계층형 아키텍처(Layered Architecture)", "이벤트 버스 패턴", "P2P 아키텍처", "단일 모놀리스 루프"],
@@ -1676,7 +1566,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국가직",
         "question": "컴포넌트 간 직접 호출 대신 이벤트 발생과 구독(Publish-Subscribe)을 통해 비동기적으로 결합도를 낮추는 패턴은?",
         "answer": "이벤트 기반 아키텍처(Event-Driven)",
         "options": ["이벤트 기반 아키텍처(Event-Driven)", "순차 폭포수 패턴", "단일 전역변수 패턴", "직접 참조 결합 패턴"],
@@ -1690,7 +1579,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2025 경간부후보",
         "question": "객체지향 설계 원칙(SOLID) 중 클래스나 모듈은 확장에는 열려 있어야 하고 변경에는 닫혀 있어야 한다는 원칙은?",
         "answer": "개방-폐쇄 원칙(OCP)",
         "options": ["개방-폐쇄 원칙(OCP)", "단일 책임 원칙(SRP)", "리스코프 치환 원칙(LSP)", "의존성 역전 원칙(DIP)"],
@@ -1704,7 +1592,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2022 서울시",
         "question": "객체지향 설계 원칙(SOLID) 중 클래스가 변경되어야 할 이유는 단 하나뿐이어야 한다는 원칙은?",
         "answer": "단일 책임 원칙(SRP)",
         "options": ["단일 책임 원칙(SRP)", "개방-폐쇄 원칙(OCP)", "인터페이스 분리 원칙(ISP)", "의존성 역전 원칙(DIP)"],
@@ -1718,7 +1605,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "정보처리기사 변형",
         "question": "객체지향 설계 원칙(SOLID) 중 상위 모듈이 하위 모듈에 의존하지 않고 추상화에 의존해야 한다는 원칙은?",
         "answer": "의존성 역전 원칙(DIP)",
         "options": ["의존성 역전 원칙(DIP)", "단일 책임 원칙(SRP)", "리스코프 치환 원칙(LSP)", "인터페이스 분리 원칙(ISP)"],
@@ -1732,7 +1618,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국7전",
         "question": "객체지향 설계 원칙(SOLID) 중 파생 클래스는 언제나 기반 클래스를 대체할 수 있어야 한다는 원칙은?",
         "answer": "리스코프 치환 원칙(LSP)",
         "options": ["리스코프 치환 원칙(LSP)", "인터페이스 분리 원칙(ISP)", "개방-폐쇄 원칙(OCP)", "단일 책임 원칙(SRP)"],
@@ -1746,7 +1631,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2025 군무원",
         "question": "객체지향 설계 원칙(SOLID) 중 자신이 사용하지 않는 메서드에 의존하도록 강제하지 말고 인터페이스를 잘게 나누라는 원칙은?",
         "answer": "인터페이스 분리 원칙(ISP)",
         "options": ["인터페이스 분리 원칙(ISP)", "리스코프 치환 원칙(LSP)", "단일 책임 원칙(SRP)", "의존성 역전 원칙(DIP)"],
@@ -1760,7 +1644,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2023 경찰간부후보",
         "question": "상위 모듈에서 하위 모듈로 제어 흐름이 내려갈 때, 한 모듈이 직접 하위 모듈을 호출하는 횟수를 나타내는 지표는?",
         "answer": "팬아웃(Fan-Out)",
         "options": ["팬아웃(Fan-Out)", "팬인(Fan-In)", "임계 경로", "슬랙 타임"],
@@ -1774,7 +1657,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2022 국가직",
         "question": "특정 모듈을 호출하는 상위 모듈의 수를 의미하며, 값이 높을수록 재사용성이 높음을 뜻하는 지표는?",
         "answer": "팬인(Fan-In)",
         "options": ["팬인(Fan-In)", "팬아웃(Fan-Out)", "평균 수리 시간", "기능 점수"],
@@ -1788,7 +1670,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "정보처리기사 변형",
         "question": "사용자가 명령어를 직접 텍스트로 입력하여 시스템과 상호작용하는 전통적 인터페이스는?",
         "answer": "CLI(Command Line Interface)",
         "options": ["CLI(Command Line Interface)", "GUI(Graphical User Interface)", "NUI(Natural User Interface)", "VUI(Voice User Interface)"],
@@ -1802,7 +1683,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국가직",
         "question": "아이콘, 창, 메뉴, 포인터 등 시각적 그래픽 요소를 통해 조작하는 사용자 인터페이스는?",
         "answer": "GUI(Graphical User Interface)",
         "options": ["GUI(Graphical User Interface)", "CLI(Command Line Interface)", "NUI(Natural User Interface)", "BUI(Batch User Interface)"],
@@ -1816,7 +1696,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2025 경간부후보",
         "question": "디자인 패턴 중 생성 패턴에 속하며, 애플리케이션 전반에서 인스턴스를 하나로 제한하고 전역 접근점을 제공하는 패턴은?",
         "answer": "싱글톤 패턴(Singleton)",
         "options": ["싱글톤 패턴(Singleton)", "옵저버 패턴(Observer)", "전략 패턴(Strategy)", "어댑터 패턴(Adapter)"],
@@ -1830,7 +1709,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2022 서울시",
         "question": "디자인 패턴 중 행위 패턴에 속하며, 한 객체의 상태가 변할 때 의존하는 다른 객체들에 자동으로 통지하는 패턴은?",
         "answer": "옵저버 패턴(Observer)",
         "options": ["옵저버 패턴(Observer)", "팩토리 메서드 패턴", "빌더 패턴", "퍼사드 패턴"],
@@ -1844,7 +1722,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국7전",
         "question": "디자인 패턴 중 구조 패턴에 속하며, 호환되지 않는 인터페이스를 가진 클래스들이 함께 동작할 수 있게 변환해 주는 패턴은?",
         "answer": "어댑터 패턴(Adapter)",
         "options": ["어댑터 패턴(Adapter)", "싱글톤 패턴", "템플릿 메서드 패턴", "커맨드 패턴"],
@@ -1858,7 +1735,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2025 군무원",
         "question": "디자인 패턴 중 행위 패턴에 속하며, 동일한 알고리즘 골격은 상위 클래스에 두고 세부 단계만 하위 클래스에서 재정의하는 패턴은?",
         "answer": "템플릿 메서드 패턴(Template Method)",
         "options": ["템플릿 메서드 패턴(Template Method)", "싱글톤 패턴", "프로토타입 패턴", "브리지 패턴"],
@@ -1872,7 +1748,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2024 국가직",
         "question": "알고리즘 군을 정의하고 각각을 캡슐화하여 교환해서 쓸 수 있게 만드는 행위 디자인 패턴은?",
         "answer": "전략 패턴(Strategy)",
         "options": ["전략 패턴(Strategy)", "싱글톤 패턴", "어댑터 패턴", "컴포지트 패턴"],
@@ -1886,7 +1761,6 @@ MCQ_BANK = [
     },
     {
         "chapter": "Ch05. 설계",
-        "tag": "2023 경찰간부후보",
         "question": "복잡한 하위 시스템들에 대해 단순하고 통합된 인터페이스를 제공하여 클라이언트와 하위 시스템 간 결합도를 낮추는 구조 패턴은?",
         "answer": "퍼사드 패턴(Facade)",
         "options": ["퍼사드 패턴(Facade)", "옵저버 패턴", "메멘토 패턴", "이터레이터 패턴"],
@@ -1914,7 +1788,6 @@ def build_mcq_session(chapter="전체", count=None):
         session_items.append({
             "q_num": i,
             "chapter": item["chapter"],
-            "tag": item["tag"],
             "question": item["question"],
             "answer": item["answer"],
             "options": opts,
@@ -2044,25 +1917,7 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
             )
 
     css_text = "\n".join(rules).replace("</style>", "<\\/style>")
-    return (
-        "<style id='mcq-panel-fill-style'>\n"
-        + css_text
-        + "\n</style>"
-        + f"""
-        <script>
-        (function() {{
-          const doc = window.parent.document;
-          const prev = doc.getElementById("mcq-panel-fill-style");
-          if (prev && prev.parentElement) {{
-            const allPrev = doc.querySelectorAll('[id="mcq-panel-fill-style"]');
-            allPrev.forEach((el, idx) => {{
-              if (idx < allPrev.length - 1) el.remove();
-            }});
-          }}
-        }})();
-        </script>
-        """
-    )
+    return "<style id='mcq-panel-fill-style'>\n" + css_text + "\n</style>"
 
 
 chapters = ["전체"] + sorted({x["chapter"] for x in MCQ_BANK})
@@ -2183,7 +2038,7 @@ with main_col:
                 st.markdown(f"### {qn:03d}. {q['question']}")
                 st.caption(f"상태: `{status_tag}`")
             with top_r:
-                st.caption(f"{q['chapter']} | `{q['tag']}`")
+                st.caption(f"{q['chapter']}")
 
             labeled_opts = [f"{circle_nums[i]} {opt}" for i, opt in enumerate(q["options"])]
             cur_idx = q["options"].index(chosen) if chosen in q["options"] else None
