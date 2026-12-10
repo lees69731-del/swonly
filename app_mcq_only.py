@@ -899,7 +899,7 @@ MCQ_BANK = json.loads(r"""
         "explanation": "비기능 요구사항은 성능, 보안, 가용성, 사용성 등 시스템 품질과 제약 조건을 의미합니다.",
         "option_explanations": {
             "비기능적 요구사항은 기능적 요구사항보다 구현해야 하는 우선순위가 낮은 기능에 대한 요구사항을 포함한다.": "정답입니다. 비기능 요구사항은 성능, 보안, 가용성, 사용성 등 시스템 품질과 제약 조건을 의미합니다.",
-            "동일한 소프트웨어에 대해서 여러 종류의 사용자가 존재할 수 있으며, 사용자 종류에 따라 별도의 기능적 요구사항을 가질 수 있다.": "오답입니다. '동일한 소프트웨어에 대해서 여러 종류의 사용자가 존재할 수 있으며, 사용자 종류에 따라 별도의 기능적 요구사항을 가질 수 있다.'은(는) 이 문항의 핵심 개념과 맞지 않으며, 정답은 '비기능적 요구사항은 기능적 요구사항보다 구현해야 하는 우선순위가 낮은 기능에 대한 요구사항을 포함한다.'입니다. (비기능 요구사항은 성능, 보안, 가용성, 사용성 등 시스템 품질과 제약 조건을 의미합니다.)",
+            "동일한 소프트웨어에 대해서 여러 종류의 사용자가 존재할 수 있으며, 사용자 종류에 따라 별도의 기능적 요구사항을 가질 수 있다.",
             "기능적 요구사항은 소프트웨어 시스템을 통해 사용자가 얻고자 하는 서비스에 대한 조건으로, 사용자 입력에 따른 기대 출력에 대한 조건으로 표현할 수 있다.": "오답입니다. '기능적 요구사항은 소프트웨어 시스템을 통해 사용자가 얻고자 하는 서비스에 대한 조건으로, 사용자 입력에 따른 기대 출력에 대한 조건으로 표현할 수 있다.'은(는) 이 문항의 핵심 개념과 맞지 않으며, 정답은 '비기능적 요구사항은 기능적 요구사항보다 구현해야 하는 우선순위가 낮은 기능에 대한 요구사항을 포함한다.'입니다. (비기능 요구사항은 성능, 보안, 가용성, 사용성 등 시스템 품질과 제약 조건을 의미합니다.)",
             "보안 요구사항, 성능 요구사항은 비기능 요구사항이다.": "오답입니다. '보안 요구사항, 성능 요구사항은 비기능 요구사항이다.'은(는) 이 문항의 핵심 개념과 맞지 않으며, 정답은 '비기능적 요구사항은 기능적 요구사항보다 구현해야 하는 우선순위가 낮은 기능에 대한 요구사항을 포함한다.'입니다. (비기능 요구사항은 성능, 보안, 가용성, 사용성 등 시스템 품질과 제약 조건을 의미합니다.)"
         }
@@ -2365,9 +2365,9 @@ def go_to_q(target_n: int):
 
 def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
     color_styles = {
-        "correct": ("#16a34a", "#15803d", "#ffffff"),   # 초록: 채점 정답
-        "wrong": ("#dc2626", "#b91c1c", "#ffffff"),     # 빨강: 채점 오답
-        "answered": ("#2563eb", "#1d4ed8", "#ffffff"),  # 파랑: 답변 입력됨(채점 전)
+        "correct": ("#16a34a", "#15803d", "#ffffff"),
+        "wrong": ("#dc2626", "#b91c1c", "#ffffff"),
+        "answered": ("#2563eb", "#1d4ed8", "#ffffff"),
     }
     rules = []
     for q in items:
@@ -2376,20 +2376,35 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
         k = f"side_jump_{seed}_{qn}"
         is_cur = (qn == cur_q)
 
+        sel_bases = [
+            f'[class*="st-key-{k}"] button',
+            f'[class*="st-key-{k}"] [data-testid^="stBaseButton"]',
+            f'div[data-testid="stButton"]:has(button[key="{k}"]) button',
+            f'button[key="{k}"]',
+            f'button[id*="{k}"]',
+        ]
+        joined = ",\n".join(sel_bases)
+        joined_hover = ",\n".join(f"{s}:hover" for s in sel_bases)
+
         if state in color_styles:
             bg, hover_bg, fg = color_styles[state]
-            border_val = "2.5px solid #facc15" if is_cur else f"1px solid {hover_bg}"
+            border_val = "2.5px solid #facc15" if is_cur else f"1.5px solid {hover_bg}"
             rules.append(
                 f"""
-                [class*="st-key-{k}"] button,
-                button[id*="{k}"] {{
+                {joined} {{
                     background-color: {bg} !important;
+                    background: {bg} !important;
                     color: {fg} !important;
                     border: {border_val} !important;
                 }}
-                [class*="st-key-{k}"] button:hover,
-                button[id*="{k}"]:hover {{
+                {joined} *,
+                {joined} p,
+                {joined} span {{
+                    color: {fg} !important;
+                }}
+                {joined_hover} {{
                     background-color: {hover_bg} !important;
+                    background: {hover_bg} !important;
                     color: {fg} !important;
                 }}
                 """
@@ -2397,10 +2412,9 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
         elif is_cur:
             rules.append(
                 f"""
-                [class*="st-key-{k}"] button,
-                button[id*="{k}"] {{
+                {joined} {{
                     border: 2.5px solid #f59e0b !important;
-                    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+                    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45) !important;
                 }}
                 """
             )
@@ -2447,55 +2461,44 @@ if total_session_q > 0 and (cur_q_num < 1 or cur_q_num > total_session_q):
     cur_q_num = 1
     st.session_state.mcq_current_q = 1
 
-st.markdown(f"""
+st.markdown("""
 <style>
-/* Pin the right-hand horizontal block while scrolling vertically */
 div[data-testid="stHorizontalBlock"]:has(button[key^="side_jump_"]),
 div[data-testid="stHorizontalBlock"]:has(button[id*="side_jump_"]),
 div[data-testid="stHorizontalBlock"]:has(button[key="collapse_nav_btn"]),
-div[data-testid="stHorizontalBlock"]:has(button[id*="collapse_nav_btn"]) {{
+div[data-testid="stHorizontalBlock"]:has(button[id*="collapse_nav_btn"]) {
     position: sticky;
     top: 2.8rem;
     align-self: flex-start;
     z-index: 50;
-}}
+}
 
-/* Keep problem-number jump buttons single-line and crisp */
+[class*="st-key-side_jump_"] button,
 button[key^="side_jump_"],
-button[id*="side_jump_"] {{
-    padding: 0.2rem 0.05rem !important;
-    min-height: 1.95rem !important;
-    font-size: 0.72rem !important;
-    font-weight: 600 !important;
-    line-height: 1.1 !important;
+button[id*="side_jump_"] {
+    padding: 0.25rem 0.1rem !important;
+    min-height: 2.05rem !important;
+    height: 2.05rem !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
     white-space: nowrap !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-}}
+}
+[class*="st-key-side_jump_"] button p,
 button[key^="side_jump_"] p,
-button[id*="side_jump_"] p {{
-    font-size: 0.72rem !important;
-    font-weight: 600 !important;
-    line-height: 1.1 !important;
-    white-space: nowrap !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
+button[id*="side_jump_"] p {
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
     margin: 0 !important;
-}}
-button[key^="side_jump_"] > div,
-button[id*="side_jump_"] > div {{
-    overflow: visible !important;
-    text-overflow: clip !important;
-    width: 100% !important;
-    justify-content: center !important;
-}}
+}
 </style>
 """, unsafe_allow_html=True)
 
 st.markdown(build_panel_fill_css(st.session_state.mcq_items, st.session_state.mcq_seed, cur_q_num), unsafe_allow_html=True)
 
 if st.session_state.mcq_nav_open:
-    main_col, side_nav_col = st.columns([2.95, 1.85], gap="medium")
+    main_col, side_nav_col = st.columns([3.0, 1.8], gap="medium")
 else:
     main_col, side_nav_col = st.columns([5.6, 0.55], gap="small")
 
@@ -2641,15 +2644,15 @@ with side_nav_col:
                     st.session_state.mcq_nav_open = False
                     st.rerun()
 
-            st.caption("채점 색상: `🟩 정답` · `🟥 오답` (미채점: `🟦 입력` / `⬜ 미응답`)")
+            st.caption("채점: `초록` 정답 · `빨강` 오답 / 미채점: `파랑` 입력 · `회색` 미응답")
 
             q_nums = [q["q_num"] for q in st.session_state.mcq_items]
             solved_nums = [n for n in q_nums if n in st.session_state.mcq_user]
             unsolved_nums = [n for n in q_nums if n not in st.session_state.mcq_user]
 
             m1, m2 = st.columns(2)
-            m1.metric("🟦 푼 문제", f"{len(solved_nums)}")
-            m2.metric("⬜ 안 푼 문제", f"{len(unsolved_nums)}")
+            m1.metric("푼 문제", f"{len(solved_nums)}")
+            m2.metric("안 푼 문제", f"{len(unsolved_nums)}")
 
             prev_c, next_c = st.columns(2)
             with prev_c:
@@ -2669,9 +2672,9 @@ with side_nav_col:
                     format_func=lambda n: (
                         f"{n:03d}번 — "
                         + (
-                            ("🟩 정답" if st.session_state.mcq_user.get(n) == next(x["answer"] for x in st.session_state.mcq_items if x["q_num"] == n) else "🟥 오답")
+                            ("정답" if st.session_state.mcq_user.get(n) == next(x["answer"] for x in st.session_state.mcq_items if x["q_num"] == n) else "오답")
                             if is_q_graded(n)
-                            else ("🟦 푼 문제" if n in st.session_state.mcq_user else "⬜ 안 푼 문제")
+                            else ("푼 문제" if n in st.session_state.mcq_user else "안 푼 문제")
                         )
                     ),
                     key="side_q_select"
@@ -2686,25 +2689,14 @@ with side_nav_col:
                 row_nums = q_nums[start_idx:start_idx + chunk_size]
                 btn_cols = st.columns(len(row_nums), gap="small")
                 for idx_b, n in enumerate(row_nums):
-                    q_obj = st.session_state.mcq_items[n - 1]
-                    c_state = get_q_color_state(q_obj)
-                    if c_state == "correct":
-                        badge = "🟩"
-                    elif c_state == "wrong":
-                        badge = "🟥"
-                    elif c_state == "answered":
-                        badge = "🟦"
-                    else:
-                        badge = ""
-                    lbl = f"{badge}{n}" if badge else f"{n}"
-                    if btn_cols[idx_b].button(lbl, key=f"side_jump_{st.session_state.mcq_seed}_{n}", use_container_width=True):
+                    if btn_cols[idx_b].button(f"{n}", key=f"side_jump_{st.session_state.mcq_seed}_{n}", use_container_width=True):
                         go_to_q(n)
                         st.rerun()
 
             with st.expander("📋 푼 / 안 푼 번호 목록", expanded=False):
-                st.markdown("**🟦 이미 푼 문제**")
+                st.markdown("**이미 푼 문제**")
                 st.write(", ".join(f"{n:03d}" for n in solved_nums) if solved_nums else "없음")
-                st.markdown("**⬜ 안 푼 문제**")
+                st.markdown("**안 푼 문제**")
                 st.write(", ".join(f"{n:03d}" for n in unsolved_nums) if unsolved_nums else "없음")
 
 components.html("""
