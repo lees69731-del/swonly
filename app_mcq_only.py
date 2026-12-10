@@ -2137,17 +2137,6 @@ with main_col:
                     badge_str = f" `{' · '.join(badges)}`"
                     st.markdown(f"- **{sym} {opt_txt}**{badge_str}: {get_option_with_summary(q, opt_txt)}")
 
-                unselected_opts = [
-                    (circle_nums[idx_o], opt_txt)
-                    for idx_o, opt_txt in enumerate(q["options"])
-                    if opt_txt != chosen
-                ]
-                if unselected_opts:
-                    st.markdown("**🔍 선택하지 않은 선택지 핵심 요약**")
-                    for sym, opt_txt in unselected_opts:
-                        ans_tag = " `정답`" if opt_txt == q["answer"] else " `선택 안 함`"
-                        st.markdown(f"- **{sym} {opt_txt}**{ans_tag}: {get_option_with_summary(q, opt_txt)}")
-
                 st.info(f"**문항 핵심 요약:** {q['explanation']}")
 
     st.divider()
