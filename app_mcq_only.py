@@ -792,7 +792,7 @@ MCQ_BANK = [
         "option_explanations": {
             "'인증' 유스케이스는 '계좌조회'와 '계좌이체' 유스케이스에 반드시 포함되어 수행된다.": "정답입니다.",
             "'계좌이체'는 '해외이체'보다 일반화된 유스케이스에 해당한다.": "오답입니다.",
-            "'계좌이체' 유스케이스 수행 시 조건에 따라 '추가이체' 유스케이스가 확장 수행될 수 있다.": "오답입니다.",
+            "'계좌이체' 유스케이스 수행 시 조건에 따라 '추가이체' 유스케이스가 확장 수행될 수 있다.", "오답입니다.",
             "'계좌조회', '계좌이체', '해외이체' 유스케이스는 '사용자' 액터와 연관된다.": "오답입니다.",
         },
     },
@@ -1922,6 +1922,15 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
     return "<style id='mcq-panel-fill-style'>\n" + css_text + "\n</style>"
 
 
+def get_option_detail_text(q: dict, opt_txt: str) -> str:
+    opt_exps = q.get("option_explanations", {})
+    if opt_txt in opt_exps and str(opt_exps[opt_txt]).strip():
+        return str(opt_exps[opt_txt]).strip()
+    if opt_txt == q["answer"]:
+        return f"정답 보기입니다. {q['explanation']}"
+    return f"이 보기가 아닌 이유: {q['explanation']}"
+
+
 chapters = ["전체"] + sorted({x["chapter"] for x in MCQ_BANK})
 
 with st.sidebar:
@@ -2086,12 +2095,14 @@ with main_col:
 
             if graded_now:
                 ans_symbol = circle_nums[q["options"].index(q["answer"])]
-                if correct:
+                if chosen is None:
+                    st.warning(f"미응답 채점 문항입니다. 정답은 **{ans_symbol} {q['answer']}** 입니다.")
+                elif correct:
                     st.success(f"정답입니다! ({ans_symbol} {q['answer']})")
                 else:
                     st.error(f"오답입니다. 정답은 **{ans_symbol} {q['answer']}** 입니다.")
-                st.markdown("**📖 전체 선택지 해설**")
-                opt_exps = q.get("option_explanations", {})
+
+                st.markdown("**📖 전체 선택지 해설 (선택한 보기 + 선택하지 않은 보기)**")
                 for idx_o, opt_txt in enumerate(q["options"]):
                     sym = circle_nums[idx_o]
                     is_ans_opt = opt_txt == q["answer"]
@@ -2101,9 +2112,23 @@ with main_col:
                         badges.append("정답")
                     if is_user_opt:
                         badges.append("내 선택")
-                    badge_str = f" `{' · '.join(badges)}`" if badges else ""
-                    detail_exp = opt_exps.get(opt_txt, q["explanation"])
+                    else:
+                        badges.append("선택 안 함")
+                    badge_str = f" `{' · '.join(badges)}`"
+                    detail_exp = get_option_detail_text(q, opt_txt)
                     st.markdown(f"- **{sym} {opt_txt}**{badge_str}: {detail_exp}")
+
+                unselected_opts = [
+                    (circle_nums[idx_o], opt_txt)
+                    for idx_o, opt_txt in enumerate(q["options"])
+                    if opt_txt != chosen
+                ]
+                if unselected_opts:
+                    with st.expander("🔍 선택하지 않은 선택지 해설만 모아보기", expanded=False):
+                        for sym, opt_txt in unselected_opts:
+                            ans_tag = " `정답`" if opt_txt == q["answer"] else ""
+                            st.markdown(f"- **{sym} {opt_txt}**{ans_tag}: {get_option_detail_text(q, opt_txt)}")
+
                 st.info(f"**핵심 요약:** {q['explanation']}")
 
     st.divider()
