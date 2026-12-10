@@ -1107,18 +1107,18 @@ MCQ_BANK = [
             "'계좌조회', '계좌이체', '해외이체' 유스케이스는 '사용자' 액터와 연관된다.",
         ],
         "explanation": "<<include>>와 <<extend>>의 연결 관계 및 일반화 방향을 정확히 구분해야 합니다.",
-        "option_explanations": {
-            "'인증' 유스케이스는 '계좌조회'와 '계좌이체' 유스케이스에 반드시 포함되어 수행된다.": "정답입니다.",
-            "'계좌이체'는 '해외이체'보다 일반화된 유스케이스에 해당한다.": "오답입니다.",
-            "'계좌이체' 유스케이스 수행 시 조건에 따라 '추가이체' 유스케이스가 확장 수행될 수 있다.", "오답입니다.",
-            "'계좌조회', '계좌이체', '해외이체' 유스케이스는 '사용자' 액터와 연관된다.": "오답입니다.",
-        },
-        "option_summaries": {
-            "'인증' 유스케이스는 '계좌조회'와 '계좌이체' 유스케이스에 반드시 포함되어 수행된다.": "<<include>> 포함 대상 범위를 다룬 진술",
-            "'계좌이체'는 '해외이체'보다 일반화된 유스케이스에 해당한다.": "일반화(상위-하위) 관계 방향 설명",
-            "'계좌이체' 유스케이스 수행 시 조건에 따라 '추가이체' 유스케이스가 확장 수행될 수 있다.": "<<extend>> 조건부 확장 수행 설명",
-            "'계좌조회', '계좌이체', '해외이체' 유스케이스는 '사용자' 액터와 연관된다.": "사용자 액터와의 연관 관계 설명",
-        },
+        "option_explanations": [
+            "정답입니다.",
+            "오답입니다.",
+            "오답입니다.",
+            "오답입니다.",
+        ],
+        "option_summaries": [
+            "<<include>> 포함 대상 범위를 다룬 진술",
+            "일반화(상위-하위) 관계 방향 설명",
+            "<<extend>> 조건부 확장 수행 설명",
+            "사용자 액터와의 연관 관계 설명",
+        ],
     },
     {
         "chapter": "Ch04. 요구분석",
@@ -1259,7 +1259,7 @@ MCQ_BANK = [
         "option_summaries": {
             "MTTF": "고장 발생까지 걸리는 평균 시간(Mean Time To Failures)",
             "MTTR": "고장 수리·복구에 걸리는 평균 시간(Mean Time To Repair)",
-            "MTBF": "연속된 고장 간 평균 시간(Mean Time Between Failures)",
+            "MTBF": "연속된 고장 발생 간 평균 시간(Mean Time Between Failures)",
             "EAF": "COCOMO의 노력 조정 인자(Effort Adjustment Factor)",
         },
     },
@@ -2531,6 +2531,19 @@ MCQ_BANK = [
 ]
 
 
+def _lookup_option_text(mapping, q: dict, opt_txt: str):
+    if isinstance(mapping, dict):
+        return mapping.get(opt_txt)
+    if isinstance(mapping, (list, tuple)):
+        try:
+            idx = q["options"].index(opt_txt)
+            if 0 <= idx < len(mapping):
+                return mapping[idx]
+        except ValueError:
+            pass
+    return None
+
+
 def build_mcq_session(chapter="전체", count=None):
     pool = list(MCQ_BANK) if chapter == "전체" else [x for x in MCQ_BANK if x["chapter"] == chapter]
     random.shuffle(pool)
@@ -2680,18 +2693,18 @@ def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
 
 
 def get_option_with_summary(q: dict, opt_txt: str) -> str:
-    opt_exps = q.get("option_explanations", {})
-    opt_sums = q.get("option_summaries", {})
+    exp_val = _lookup_option_text(q.get("option_explanations"), q, opt_txt)
+    sum_val = _lookup_option_text(q.get("option_summaries"), q, opt_txt)
 
-    if opt_txt in opt_exps and str(opt_exps[opt_txt]).strip():
-        base_exp = str(opt_exps[opt_txt]).strip()
+    if exp_val is not None and str(exp_val).strip():
+        base_exp = str(exp_val).strip()
     elif opt_txt == q["answer"]:
         base_exp = "정답 보기입니다."
     else:
         base_exp = "오답 보기입니다."
 
-    if opt_txt in opt_sums and str(opt_sums[opt_txt]).strip():
-        opt_summary = str(opt_sums[opt_txt]).strip()
+    if sum_val is not None and str(sum_val).strip():
+        opt_summary = str(sum_val).strip()
     else:
         opt_summary = q["explanation"]
 
