@@ -2364,11 +2364,12 @@ def build_mcq_session(chapter="전체", count=None, photo_only=False):
     st.session_state.mcq_current_q = 1
     st.session_state.mcq_nav_open = True
     st.session_state.mcq_seed = random.randint(10000, 99999)
+    st.session_state._pending_side_q = 1
 
 
 def reset_mcq_all(chapter="전체", count=None, photo_only=False):
     for key in list(st.session_state.keys()):
-        if key.startswith("mcq_") or key == "side_q_select":
+        if key.startswith("mcq_") or key in ("side_q_select", "_pending_side_q"):
             del st.session_state[key]
     build_mcq_session(chapter, count, photo_only)
     st.session_state.mcq_single_mode = True
@@ -2413,7 +2414,7 @@ def go_to_q(target_n: int):
     if total > 0:
         new_q = max(1, min(total, target_n))
         st.session_state.mcq_current_q = new_q
-        st.session_state.side_q_select = new_q
+        st.session_state._pending_side_q = new_q
 
 
 def build_panel_fill_css(items: list[dict], seed: int, cur_q: int) -> str:
@@ -2781,6 +2782,9 @@ with side_nav_col:
                     st.rerun()
 
             if q_nums:
+                if "_pending_side_q" in st.session_state:
+                    st.session_state.side_q_select = st.session_state.pop("_pending_side_q")
+
                 target_q = st.selectbox(
                     "번호 직접 선택",
                     options=q_nums,
